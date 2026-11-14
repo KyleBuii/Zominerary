@@ -464,7 +464,8 @@ const AOTD = ({ isSolo, isKnower, showSolver }) => {
                                     <span>[</span>
                                     <div className='subnote'>
                                         <span>1R</span>
-                                        <span className='normal'>= Every Round</span>
+                                        <span className='normal'>=</span>
+                                        <span>Every Round</span>
                                     </div>
                                     <span>]</span>
                                 </div>
@@ -552,7 +553,8 @@ const AOTD = ({ isSolo, isKnower, showSolver }) => {
                                     <span>[</span>
                                     <div className='subnote'>
                                         <span>Lake</span>
-                                        <span className='normal'>= Blackwater Lake</span>
+                                        <span className='normal'>=</span>
+                                        <span>Blackwater Lake</span>
                                     </div>
                                     <span>]</span>
                                 </div>
@@ -603,7 +605,8 @@ const AOTD = ({ isSolo, isKnower, showSolver }) => {
                                     <span>[</span>
                                     <div className='subnote'>
                                         <span>Lake</span>
-                                        <span className='normal'>= Blackwater Lake</span>
+                                        <span className='normal'>=</span>
+                                        <span>Blackwater Lake</span>
                                     </div>
                                     <span>]</span>
                                 </div>
@@ -613,7 +616,7 @@ const AOTD = ({ isSolo, isKnower, showSolver }) => {
                         <ul>
                             <li>
                                 <div className='image-list'>
-                                    <div><span className='note-plants'>Don't forget to Grow Plants with Toxic Growth</span></div>
+                                    <div><span className='note-plants'>Don't Forget to Grow Plants with Toxic Growth</span></div>
                                     <img className='field-upgrade'
                                         src='/field-upgrades/toxic-growth.webp'
                                         alt='Field upgrade toxic growth'
@@ -646,8 +649,8 @@ const AOTD = ({ isSolo, isKnower, showSolver }) => {
                                 Side Easter Egg
                             </li>
                             <ul>
-                                <li>Interact with Trophy on Shelf [Right Arrow on Picture]</li>
-                                <li>Grab <span className='tomahawk'>Tomahawk</span> on Barrel [Left Arrow on Picture]</li>
+                                <li>Interact with Trophy on Shelf</li>
+                                <li>Grab <span className='tomahawk'>Tomahawk</span> on Barrel</li>
                                 <li>Travel to the Front of the House</li>
                                 <li>Look Outside the Fence, there should be Targets</li>
                                 <li><span className='tomahawk'>Tomahawk</span> Targets</li>
@@ -665,7 +668,8 @@ const AOTD = ({ isSolo, isKnower, showSolver }) => {
                                     <span>[</span>
                                     <div className='subnote'>
                                         <span>Plaza</span>
-                                        <span className='normal'>= Janus Towers Plaza</span>
+                                        <span className='normal'>=</span>
+                                        <span>Janus Towers Plaza</span>
                                     </div>
                                     <span>]</span>
                                 </div>
@@ -736,7 +740,8 @@ const AOTD = ({ isSolo, isKnower, showSolver }) => {
                                     <span>[</span>
                                     <div className='subnote'>
                                         <span>Plaza</span>
-                                        <span className='normal'>= Janus Towers Plaza</span>
+                                        <span className='normal'>=</span>
+                                        <span>Janus Towers Plaza</span>
                                     </div>
                                     <span>]</span>
                                 </div>
@@ -934,7 +939,8 @@ const AOTD = ({ isSolo, isKnower, showSolver }) => {
                                     <span>[</span>
                                     <div className='subnote'>
                                         <span>PAP</span>
-                                        <span className='normal'>= Pack-a-Punch</span>
+                                        <span className='normal'>=</span>
+                                        <span>Pack-a-Punch</span>
                                     </div>
                                     <span>]</span>
                                 </div>
@@ -1044,7 +1050,8 @@ const AOTD = ({ isSolo, isKnower, showSolver }) => {
                                         <span>[</span>
                                         <div className='subnote'>
                                             <span>Plaza</span>
-                                            <span className='normal'>= Janus Towers Plaza</span>
+                                            <span className='normal'>=</span>
+                                            <span>Janus Towers Plaza</span>
                                         </div>
                                         <span>]</span>
                                     </div>
@@ -1160,7 +1167,8 @@ const AOTD = ({ isSolo, isKnower, showSolver }) => {
                                     <span>[</span>
                                     <div className='subnote'>
                                         <span>Lake</span>
-                                        <span className='normal'>= Blackwater Lake</span>
+                                        <span className='normal'>=</span>
+                                        <span>Blackwater Lake</span>
                                     </div>
                                     <span>]</span>
                                 </div>
@@ -1514,7 +1522,8 @@ const AOTD = ({ isSolo, isKnower, showSolver }) => {
                                     <span>[</span>
                                     <div className='subnote'>
                                         <span>Lake</span>
-                                        <span className='normal'>= Blackwater Lake</span>
+                                        <span className='normal'>=</span>
+                                        <span>Blackwater Lake</span>
                                     </div>
                                     <span>]</span>
                                 </div>

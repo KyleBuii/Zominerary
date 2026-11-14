@@ -95,7 +95,8 @@ button {
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
-    transition: background-color 0.3s;
+    transition-property: background-color, filter;
+    transition-duration: 0.3s;
 
     &:hover {
         background-color: rgb(125, 112, 141);
@@ -109,6 +110,10 @@ button {
         min-height: 3rem;
         color: rgb(var(--button-border-color));
         font-weight: bolder;
+
+        &.answer {
+            width: 3.5rem;
+        }
 
         &.short {
             width: 10.03rem;
@@ -125,11 +130,23 @@ button {
         &.item {
             gap: 0.3rem;
         }
+
+        &.big {
+            margin-bottom: 1rem;
+        }
     }
 
     &.image {
         width: 17.4rem;
         height: 14rem;
+
+        &:hover {
+            filter: brightness(125%);
+        }
+        
+        &:active {
+            filter: brightness(85%);
+        }
 
         &.indented {
             width: 16.6rem;
@@ -137,6 +154,11 @@ button {
 
         &.small {
             width: 12.8rem;
+        }
+
+        &.flag {
+            width: 10rem;
+            height: 20rem;
         }
     }
 }
@@ -437,11 +459,20 @@ button {
     &.message {
         flex-direction: row;
         text-align: center;
+        justify-content: space-between;
     }
 
     .choices {
         justify-content: center;
     }
+}
+
+.banner {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: center;
+    width: 100%;
 }
 
 .side-activities {
@@ -607,9 +638,10 @@ button {
     }
 }
 
-.small-image {
+.medium-image {
     @extend .big-image;
     width: 26.7rem;
+    margin: 0;
 }
 
 .smaller-image {

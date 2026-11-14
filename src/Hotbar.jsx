@@ -225,7 +225,8 @@ const Hotbar = () => {
                     }/>
                 <Route path='/kowakujo'
                     element={
-                        <Kowakujo isKnower={isKnower}/>
+                        <Kowakujo isKnower={isKnower}
+                            showSolver={showSolver}/>
                     }/>
                 <Route path='/rex'
                     element={

@@ -437,7 +437,8 @@ const Astra = ({ isKnower }) => {
                                     <span>[</span>
                                     <div className='subnote'>
                                         <span>Museum</span>
-                                        <span className='normal'>= Museum Infinitum</span>
+                                        <span className='normal'>=</span>
+                                        <span>Museum Infinitum</span>
                                     </div>
                                     <span>]</span>
                                 </div>
@@ -510,11 +511,13 @@ const Astra = ({ isKnower }) => {
                                     <span>[</span>
                                     <div className='subnote'>
                                         <span>Museum</span>
-                                        <span className='normal'>= Museum Infinitum</span>
+                                        <span className='normal'>=</span>
+                                        <span>Museum Infinitum</span>
                                     </div>
                                     <div className='subnote'>
                                         <span>Machina</span>
-                                        <span className='normal'>= Machina Astralis</span>
+                                        <span className='normal'>=</span>
+                                        <span>Machina Astralis</span>
                                     </div>
                                     <span>]</span>
                                 </div>
@@ -551,7 +554,8 @@ const Astra = ({ isKnower }) => {
                                     <span>[</span>
                                     <div className='subnote'>
                                         <span>Dome</span>
-                                        <span className='normal'>= Observatory Dome</span>
+                                        <span className='normal'>=</span>
+                                        <span>Observatory Dome</span>
                                     </div>
                                     <span>]</span>
                                 </div>
@@ -665,7 +669,8 @@ const Astra = ({ isKnower }) => {
                                     <span>[</span>
                                     <div className='subnote'>
                                         <span>PAP</span>
-                                        <span className='normal'>= Pack-a-Punch</span>
+                                        <span className='normal'>=</span>
+                                        <span>Pack-a-Punch</span>
                                     </div>
                                     <span>]</span>
                                 </div>
@@ -860,15 +865,18 @@ const Astra = ({ isKnower }) => {
                                     <span>[</span>
                                     <div className='subnote'>
                                         <span>Dome</span>
-                                        <span className='normal'>= Observatory Dome</span>
+                                        <span className='normal'>=</span>
+                                        <span>Observatory Dome</span>
                                     </div>
                                     <div className='subnote'>
                                         <span>Machina</span>
-                                        <span className='normal'>= Machina Astralis</span>
+                                        <span className='normal'>=</span>
+                                        <span>Machina Astralis</span>
                                     </div>
                                     <div className='subnote'>
                                         <span>PAP</span>
-                                        <span className='normal'>= Pack-a-Punch</span>
+                                        <span className='normal'>=</span>
+                                        <span>Pack-a-Punch</span>
                                     </div>
                                     <span>]</span>
                                 </div>
@@ -921,7 +929,7 @@ const Astra = ({ isKnower }) => {
                                 and
                                 <span className='note-oscar'> Don't Let OSCAR See You</span>                            </li>
                             <li>
-                                <span>Wait for Thurston to say, </span>
+                                <span>Wait for Thurston to Say, </span>
                                 <span className='dialogue'>"Stay up there while I draw OSCAR away! And remember:"</span>
                             </li>
                             {(codeOscar.length === 3)
@@ -983,11 +991,13 @@ const Astra = ({ isKnower }) => {
                                     <span>[</span>
                                     <div className='subnote'>
                                         <span>Scholar</span>
-                                        <span className='normal'>= Scholar's Way</span>
+                                        <span className='normal'>=</span>
+                                        <span>Scholar's Way</span>
                                     </div>
                                     <div className='subnote'>
                                         <span>Machina</span>
-                                        <span className='normal'>= Machina Astralis</span>
+                                        <span className='normal'>=</span>
+                                        <span>Machina Astralis</span>
                                     </div>
                                     <span>]</span>
                                 </div>

@@ -323,6 +323,11 @@ const superEasterEgg = () => {
                     <span>Paradox Junction</span>
                     <span></span>
                 </div>
+                <img className='big-image'
+                    src='/paradox/back-to-the-past/clock-rewards.webp'
+                    alt='Super easter egg astra malorum lamps 1'
+                    decoding='async'
+                    loading='lazy'/>
                 <div className='sub-title'>
                     <span>Tips & Tricks</span>
                     <div></div>
@@ -338,34 +343,96 @@ const superEasterEgg = () => {
                     <div></div>
                 </div>
                 <ol>
-                    <li>Teleport to Old</li>
-                    <li>Interact with ? Box on Red Garage Door</li>
+                    <li>Teleport to the Past</li>
+                    <li>Interact with Box on Red Garage Door</li>
+                    <img className='big-image'
+                        src='/paradox/super-easter-egg/box-wall.webp'
+                        alt='Super easter egg astra malorum lamps 1'
+                        decoding='async'
+                        loading='lazy'/>
                     <li>Travel to Yellow House</li>
+                    <img className='big-image'
+                        src='/paradox/super-easter-egg/question-wall.webp'
+                        alt='Super easter egg astra malorum lamps 1'
+                        decoding='async'
+                        loading='lazy'/>
                     <li>
                         Throw
                         <span className='psych-grenade'> Psych Grenade </span>
-                        at ? on the wall
+                        at Wall
                     </li>
                     <li>Grab Key</li>
                     <li>Travel to Red Garage Door</li>
                     <li>Interact with Box</li>
-                    <li>Travel to New</li>
-                    <li>Shoot 3 Parts</li>
-                    <ul>
-                        <li>Trinity Ave Garage [Open with XD] - On rack</li>
-                        <li>Trinity Ave - Near PAP, Behind Truck</li>
-                        <li>Trinity Ave - Climb on Red Ball Box, Nearest Roof Corner</li>
-                        <li>Trinity Ave - Right side of Exfil on Roof</li>
-                        <li>Green House Backyard - On top of Bunker</li>
-                        <li>Yellow House - Near Window, On Chair</li>
-                    </ul>
+                    <li>Teleport to the Future</li>
+                    <li>Shoot Parts [3]</li>
+                    <div className='codes wrap'>
+                        <div className='side-activity horizontal'>
+                            <img className='smaller-image'
+                                src='/paradox/super-easter-egg/part-trinity-ave-1.webp'
+                                alt='Part trinity ave 1'
+                                decoding='async'
+                                loading='lazy'/>
+                            <button className='symbol fill'>Trinity Ave</button>
+                        </div>
+                        <div className='side-activity horizontal'>
+                            <img className='smaller-image'
+                                src='/paradox/super-easter-egg/part-trinity-ave-2.webp'
+                                alt='Part trinity ave 2'
+                                decoding='async'
+                                loading='lazy'/>
+                            <button className='symbol fill'>Trinity Ave</button>
+                        </div>
+                        <div className='side-activity horizontal'>
+                            <img className='smaller-image'
+                                src='/paradox/super-easter-egg/part-trinity-ave-3.webp'
+                                alt='Part trinity ave 3'
+                                decoding='async'
+                                loading='lazy'/>
+                            <button className='symbol fill'>Trinity Ave</button>
+                        </div>
+                        <div className='side-activity horizontal'>
+                            <img className='smaller-image'
+                                src='/paradox/super-easter-egg/part-trinity-ave-4.webp'
+                                alt='Part trinity ave 4'
+                                decoding='async'
+                                loading='lazy'/>
+                            <button className='symbol fill'>Trinity Ave</button>
+                        </div>
+                        <div className='side-activity horizontal'>
+                            <img className='smaller-image'
+                                src='/paradox/super-easter-egg/part-yellow.webp'
+                                alt='Part yellow'
+                                decoding='async'
+                                loading='lazy'/>
+                            <button className='symbol fill'>Yellow House</button>
+                        </div>
+                        <div className='side-activity horizontal'>
+                            <img className='smaller-image'
+                                src='/paradox/super-easter-egg/part-green.webp'
+                                alt='Part green'
+                                decoding='async'
+                                loading='lazy'/>
+                            <button className='symbol fill'>Green Houes Backyard</button>
+                        </div>
+                    </div>
                     <li>Travel to Spawn</li>
-                    <li>Go on top of Bus</li>
+                    <li>Go on Top of Bus</li>
+                    <img className='big-image'
+                        src='/paradox/super-easter-egg/bus.webp'
+                        alt='Bus'
+                        decoding='async'
+                        loading='lazy'/>
                     <li>Interact with Parts</li>
-                    <li>Play Mini-game</li>
+                    <li>Complete Minigame</li>
                     <li>Grab Pink Teddy</li>
-                    <li>Teleport to Old</li>
+                    <li>Teleport to the Past</li>
                     <li>Put in Toy Box</li>
+                    <img className='big-image'
+                        src='/paradox/super-easter-egg/toy-box.webp'
+                        alt='Toy box'
+                        decoding='async'
+                        loading='lazy'/>
                     <li>Grab Twins Toy</li>
                     <li>Exfil</li>
                 </ol>
@@ -436,6 +503,11 @@ const superEasterEgg = () => {
                     <span>Kowakujo</span>
                     <span></span>
                 </div>
+                <img className='big-image'
+                    src='/kowakujo/starting-room/spawn.webp'
+                    alt='Spawn'
+                    decoding='async'
+                    loading='lazy'/>
                 <div className='sub-title'>
                     <span>Steps</span>
                     <div></div>
@@ -443,23 +515,58 @@ const superEasterEgg = () => {
                 <ol>
                     <li>Turn on PAP</li>
                     <li>Melee Cherry Tree</li>
-                    <li>Travel to Tenshu Rooftops right next to the Kite</li>
-                    <li>Create Cherry Tornado</li>
-                    <li>Bird will Fly to the Roof</li>
+                    <li>Travel to Tenshu Rooftops</li>
+                    <img className='big-image'
+                        src='/kowakujo/super-easter-egg/toy-box-top.webp'
+                        alt='Toy box top'
+                        decoding='async'
+                        loading='lazy'/>
+                    <li>Create Cherry Tornado near Toy Box</li>
+                    <li>Bird will Fly to Roof</li>
+                    <img className='big-image'
+                        src='/kowakujo/super-easter-egg/tree-entrance.webp'
+                        alt='Toy box top'
+                        decoding='async'
+                        loading='lazy'/>
                     <li>Travel to Kitchens</li>
+                    <img className='big-image'
+                        src='/kowakujo/super-easter-egg/tree-kitchens.webp'
+                        alt='Toy box top'
+                        decoding='async'
+                        loading='lazy'/>
                     <li>Melee Cherry Tree</li>
                     <li>Wait for Bird</li>
                     <li>Travel to Staging Area</li>
+                    <img className='big-image'
+                        src='/kowakujo/super-easter-egg/tree-staging.webp'
+                        alt='Toy box top'
+                        decoding='async'
+                        loading='lazy'/>
                     <li>Melee Cherry Tree</li>
                     <li>Wait for Bird</li>
                     <li>Travel to Training Area</li>
+                    <img className='big-image'
+                        src='/kowakujo/super-easter-egg/tree-training.webp'
+                        alt='Toy box top'
+                        decoding='async'
+                        loading='lazy'/>
                     <li>Melee Cherry Tree</li>
                     <li>Wait for Bird</li>
-                    <li>Travel to Courtyard near the Rock</li>
-                    <li>Create Cherry Tornado</li>
+                    <li>Travel to Courtyard</li>
+                    <img className='big-image'
+                        src='/kowakujo/super-easter-egg/rock.webp'
+                        alt='Rock'
+                        decoding='async'
+                        loading='lazy'/>
+                    <li>Create Cherry Tornado near Rock</li>
                     <li>Wait for Bird</li>
                     <li>Grab Bird</li>
                     <li>Put in Toy Box</li>
+                    <img className='big-image'
+                        src='/kowakujo/super-easter-egg/toy-box.webp'
+                        alt='Toy box'
+                        decoding='async'
+                        loading='lazy'/>
                     <li>Grab T-Rex Toy</li>
                     <li>Exfil</li>
                 </ol>

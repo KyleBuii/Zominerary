@@ -2,17 +2,6 @@ import { memo, useRef, useState } from 'react';
 import Draggable from 'react-draggable';
 import { ichi, ni, san, yon } from './Symbols.jsx';
 
-const locationsMystery = [
-    'Spawn',
-    'Stables',
-    'Tea Garden',
-    'Flower Garden',
-    'Kitchens',
-    'Courtyard',
-    'Storage Rooms Inside',
-    'Storage Rooms Roof',
-    'Onsen',
-];
 const locationsFissure = [
     'Flower Garden',
     'Training Area',
@@ -54,11 +43,9 @@ const posterWordItem = {
 };
 const zodiac = ['rat', 'ox', 'tiger', 'rabbit', 'dragon', 'snake', 'horse', 'goat', 'monkey', 'rooster', 'dog', 'pig'];
 
-const Kowakujo = ({ isKnower }) => {
+const Kowakujo = ({ isKnower, showSolver }) => {
     const [isSideOpen, setIsSideOpen] = useState(false);
     const [hasShard, setHasShard] = useState(false);
-    const [locations, setLocations] = useState([...locationsMystery]);
-    const [locationMystery, setLocationMystery] = useState('');
     const [locationPaw, setLocationPaw] = useState('');
     const [isBagCooked, setIsBagCooked] = useState(false);
     const [confirmedDead, setConfirmedDead] = useState('');
@@ -80,16 +67,6 @@ const Kowakujo = ({ isKnower }) => {
     const [zodiacAnimal, setZodiacAnimal] = useState('');
 
     const refSideActivities = useRef(null);
-
-    const removeLocation = (location) => {
-        setLocations((prev) => {
-            return prev.filter((item) => item !== location);
-        });
-    };
-
-    const handleLocationMystery = (location) => {
-        setLocationMystery(location);
-    };
 
     const handleLocationPaw = (location) => {
         setLocationPaw(location);
@@ -317,33 +294,7 @@ const Kowakujo = ({ isKnower }) => {
                             })}
                         </div>
                     </div>
-                    <div className='title'>
-                        <span></span>
-                        <span>Mystery Box</span>
-                        <span></span>
-                    </div>
-                    {(locationMystery === '')
-                        ? <div className='codes wrap'>
-                            {locations.map((location) => {
-                                return <div className='side-activity'
-                                    key={`location-mystery-box-coin-${location}`}>
-                                    <button className='symbol long'
-                                        style={{ flexWrap: 'wrap' }}
-                                        onClick={() => handleLocationMystery(location)}>
-                                        {location}
-                                    </button>
-                                    <button className='symbol'
-                                        onClick={() => removeLocation(location)}>X</button>
-                                </div>
-                            })}
-                        </div>
-                        : <></>}
-                    <div className='codes'>
-                        <button className='symbol'>
-                            {locationMystery}
-                        </button>
-                    </div>
-                    {(locationAccomplice === '')
+                    {!showSolver && (locationAccomplice === '')
                         ? <>
                             <div className='title'>
                                 <span></span>
@@ -379,212 +330,215 @@ const Kowakujo = ({ isKnower }) => {
                             <button className='symbol long'>245</button>
                         </div>
                     </div>
-                    {(codeClock.length >= 4)
+                    {(showSolver)
                         ? <></>
                         : <>
+                            {(codeClock.length >= 4)
+                                ? <></>
+                                : <>
+                                    <div className='title'>
+                                        <span></span>
+                                        <span>Clock</span>
+                                        <span></span>
+                                    </div>
+                                    <div className='codes wrap'>
+                                        {[...Array(12).keys()].map((number) => {
+                                            return <button className='symbol'
+                                                key={`clock-hours-${number}`}
+                                                onClick={() => handlecodeClock(number + 1)}>
+                                                {number + 1}
+                                            </button>
+                                        })}
+                                    </div>
+                                </>}
+                            <div>
+                                {(locationNumber.courtyard === 0)
+                                    ? <div>
+                                        <span>Courtyard:</span>
+                                        <div className='codes'>
+                                            {currentNumbers.map((number) => {
+                                                return <button className='symbols'
+                                                    key={`courtyard-symbol-${number}`}
+                                                    onClick={() => handleLocationNumber('courtyard', number)}>
+                                                    {mapNumbers[number]}
+                                                </button>
+                                            })}
+                                        </div>
+                                    </div>
+                                    : <></>}
+                                {(locationNumber.stables === 0)
+                                    ? <div>
+                                        <span>Stables:</span>
+                                        <div className='codes'>
+                                            {currentNumbers.map((number) => {
+                                                return <button className='symbols'
+                                                    key={`stables-symbol-${number}`}
+                                                    onClick={() => handleLocationNumber('stables', number)}>
+                                                    {mapNumbers[number]}
+                                                </button>
+                                            })}
+                                        </div>
+                                    </div>
+                                    : <></>}
+                                {(locationNumber.spawn === 0)
+                                    ? <div>
+                                        <span>Spawn:</span>
+                                        <div className='codes'>
+                                            {currentNumbers.map((number) => {
+                                                return <button className='symbols'
+                                                    key={`spawn-symbol-${number}`}
+                                                    onClick={() => handleLocationNumber('spawn', number)}>
+                                                    {mapNumbers[number]}
+                                                </button>
+                                            })}
+                                        </div>
+                                    </div>
+                                    : <></>}
+                                {(locationNumber.garden === 0)
+                                    ? <div>
+                                        <span>Garden:</span>
+                                        <div className='codes'>
+                                            {currentNumbers.map((number) => {
+                                                return <button className='symbols'
+                                                    key={`garden-symbol-${number}`}
+                                                    onClick={() => handleLocationNumber('garden', number)}>
+                                                    {mapNumbers[number]}
+                                                </button>
+                                            })}
+                                        </div>
+                                    </div>
+                                    : <></>}
+                            </div>
                             <div className='title'>
                                 <span></span>
-                                <span>Clock</span>
+                                <span>Flag</span>
                                 <span></span>
                             </div>
+                            {(flagNumbers.length >= 6)
+                                ? <></>
+                                : <div className='codes wrap'>
+                                    {[...Array(6).keys()].map((number) => {
+                                        return <button className='image flag'
+                                            style={{ backgroundImage: `url(/kowakujo/motive/flag-${number + 1}.webp)` }}
+                                            onClick={() => handleFlagNumbers(number + 1)}
+                                            key={`flag-numbers-${number}`}></button>
+                                    })}
+                                </div>}
                             <div className='codes wrap'>
-                                {[...Array(6).keys()].map((number) => {
-                                    return <button className='symbol'
-                                        key={`clock-hours-${number}`}
-                                        onClick={() => handlecodeClock(number + 1)}>
-                                        {number + 1}
-                                    </button>
+                                {Object.entries(locationNumber).map(([location, number], locationIndex) => {
+                                    return <div className=''
+                                        key={`input-flags-location-${location}`}>
+                                        <button className='symbol'
+                                            style={{ width: '7rem' }}>
+                                            {location.replace(/^./, (char) => char.toUpperCase())}
+                                        </button>
+                                        <div className='codes'>
+                                            {codeFlag[locationIndex]?.map((flag, flagIndex) => {
+                                                return <button className='symbol'
+                                                    key={`code-flags-flag-${flagIndex}`}>
+                                                    {flag}
+                                                </button>
+                                            })}
+                                        </div>
+                                    </div>
                                 })}
                             </div>
-                        </>}
-                    <div>
-                        {(locationNumber.courtyard === 0)
-                            ? <div>
-                                <span>Courtyard:</span>
-                                <div className='codes'>
-                                    {currentNumbers.map((number) => {
-                                        return <button className='symbols'
-                                            key={`courtyard-symbol-${number}`}
-                                            onClick={() => handleLocationNumber('courtyard', number)}>
-                                            {mapNumbers[number]}
-                                        </button>
-                                    })}
-                                </div>
-                            </div>
-                            : <></>}
-                        {(locationNumber.stables === 0)
-                            ? <div>
-                                <span>Stables:</span>
-                                <div className='codes'>
-                                    {currentNumbers.map((number) => {
-                                        return <button className='symbols'
-                                            key={`stables-symbol-${number}`}
-                                            onClick={() => handleLocationNumber('stables', number)}>
-                                            {mapNumbers[number]}
-                                        </button>
-                                    })}
-                                </div>
-                            </div>
-                            : <></>}
-                        {(locationNumber.spawn === 0)
-                            ? <div>
-                                <span>Spawn:</span>
-                                <div className='codes'>
-                                    {currentNumbers.map((number) => {
-                                        return <button className='symbols'
-                                            key={`spawn-symbol-${number}`}
-                                            onClick={() => handleLocationNumber('spawn', number)}>
-                                            {mapNumbers[number]}
-                                        </button>
-                                    })}
-                                </div>
-                            </div>
-                            : <></>}
-                        {(locationNumber.garden === 0)
-                            ? <div>
-                                <span>Garden:</span>
-                                <div className='codes'>
-                                    {currentNumbers.map((number) => {
-                                        return <button className='symbols'
-                                            key={`garden-symbol-${number}`}
-                                            onClick={() => handleLocationNumber('garden', number)}>
-                                            {mapNumbers[number]}
-                                        </button>
-                                    })}
-                                </div>
-                            </div>
-                            : <></>}
-                    </div>
-                    <div className='title'>
-                        <span></span>
-                        <span>Flag</span>
-                        <span></span>
-                    </div>
-                    {(flagNumbers.length >= 6)
-                        ? <></>
-                        : <div className='codes wrap'>
-                            {[...Array(6).keys()].map((number) => {
-                                return <button className='symbol'
-                                    key={`flag-numbers-${number}`}
-                                    onClick={() => handleFlagNumbers(number + 1)}>
-                                    {number + 1}
-                                </button>
-                            })}
-                        </div>}
-                    <div className='codes wrap'>
-                        {Object.entries(locationNumber).map(([location, number], locationIndex) => {
-                            return <div className=''
-                                key={`input-flags-location-${location}`}>
-                                <button className='symbol'
-                                    style={{ width: '7rem' }}>
-                                    {location.replace(/^./, (char) => char.toUpperCase())}
-                                </button>
-                                <div className='codes'>
-                                    {codeFlag[locationIndex]?.map((flag, flagIndex) => {
-                                        return <button className='symbol'
-                                            key={`code-flags-flag-${flagIndex}`}>
-                                            {flag}
-                                        </button>
-                                    })}
-                                </div>
-                            </div>
-                        })}
-                    </div>
-                    {(zodiacAnimal === '') || (lastWord === '') || (symptomHours === 0)
-                        ? <>
-                            <div className='title'>
-                                <span></span>
-                                <span>Note</span>
-                                <span></span>
-                            </div>
-                            {(zodiacAnimal === '')
-                                ? <div className='codes wrap'>
-                                    {(zodiac.map((animal) => {
-                                        return <button className='symbol long'
-                                            onClick={() => setZodiacAnimal(animal)}
-                                            key={`zodiac-${animal}`}>
-                                            {animal.replace(/^./, (char) => char.toUpperCase())}
-                                        </button>
-                                    }))}
-                                </div>
-                                : <></>}
-                            {(lastWord === '')
-                                ? <div className='codes'>
-                                    <button className='symbol long'
-                                        onClick={() => setLastWord('plant')}>Plant</button>
-                                    <button className='symbol long'
-                                        onClick={() => setLastWord('emesis')}>Emesis</button>
-                                    <button className='symbol long'
-                                        onClick={() => setLastWord('paralysis')}>Paralysis</button>
-                                </div>
-                                : <></>}
-                            {(symptomHours === 0)
-                                ? <div>
-                                    <span>Hours:</span>
-                                    <div className='codes'>
-                                        <button className='symbol'
-                                            onClick={() => handleSymptomHours(2)}>2</button>
-                                        <button className='symbol'
-                                            onClick={() => handleSymptomHours(3)}>3</button>
-                                        <button className='symbol'
-                                            onClick={() => handleSymptomHours(4)}>4</button>
+                            {(zodiacAnimal === '') || (lastWord === '') || (symptomHours === 0)
+                                ? <>
+                                    <div className='title'>
+                                        <span></span>
+                                        <span>Note</span>
+                                        <span></span>
                                     </div>
-                                </div>
+                                    {(zodiacAnimal === '')
+                                        ? <div className='codes wrap'>
+                                            {(zodiac.map((animal) => {
+                                                return <button className='symbol long'
+                                                    onClick={() => setZodiacAnimal(animal)}
+                                                    key={`zodiac-${animal}`}>
+                                                    {animal.replace(/^./, (char) => char.toUpperCase())}
+                                                </button>
+                                            }))}
+                                        </div>
+                                        : <></>}
+                                    {(lastWord === '')
+                                        ? <div className='codes'>
+                                            <button className='symbol long'
+                                                onClick={() => setLastWord('plant')}>Plant</button>
+                                            <button className='symbol long'
+                                                onClick={() => setLastWord('emesis')}>Emesis</button>
+                                            <button className='symbol long'
+                                                onClick={() => setLastWord('paralysis')}>Paralysis</button>
+                                        </div>
+                                        : <></>}
+                                    {(symptomHours === 0)
+                                        ? <div>
+                                            <span>Hours:</span>
+                                            <div className='codes'>
+                                                <button className='symbol'
+                                                    onClick={() => handleSymptomHours(2)}>2</button>
+                                                <button className='symbol'
+                                                    onClick={() => handleSymptomHours(3)}>3</button>
+                                                <button className='symbol'
+                                                    onClick={() => handleSymptomHours(4)}>4</button>
+                                            </div>
+                                        </div>
+                                        : <></>}
+                                </>
                                 : <></>}
-                        </>
-                        : <></>}
-                    {(posterWord === '')
-                        ? <>
+                            {(posterWord === '')
+                                ? <>
+                                    <div className='title'>
+                                        <span></span>
+                                        <span>Poster</span>
+                                        <span></span>
+                                    </div>
+                                    {(posterWord === '')
+                                        ? <div className='codes'>
+                                            <button className='symbol long'
+                                                onClick={() => setPosterWord('mountain')}>Mountain</button>
+                                            <button className='symbol long'
+                                                onClick={() => setPosterWord('bird')}>Bird</button>
+                                            <button className='symbol long'
+                                                onClick={() => setPosterWord('fish')}>Fish</button>
+                                        </div>
+                                        : <></>}
+                                </>
+                                : <></>}
                             <div className='title'>
                                 <span></span>
-                                <span>Poster</span>
+                                <span>Solve</span>
                                 <span></span>
                             </div>
-                            {(posterWord === '')
-                                ? <div className='codes'>
-                                    <button className='symbol long'
-                                        onClick={() => setPosterWord('mountain')}>Mountain</button>
-                                    <button className='symbol long'
-                                        onClick={() => setPosterWord('bird')}>Bird</button>
-                                    <button className='symbol long'
-                                        onClick={() => setPosterWord('fish')}>Fish</button>
+                            <div>
+                                <div className='big-image poster'></div>
+                                <div className='codes fill'
+                                    style={{ margin: '0 1rem' }}>
+                                    <button className='symbol'>Comb</button>
+                                    <button className='symbol'>{locationAccompliceItem[locationAccomplice]?.item.replace(/^./, (char) => char.toUpperCase())}</button>
+                                    <button className='symbol'>{lastWordItem[lastWord]?.filter((item) => item === locationAccompliceItem[locationAccomplice]?.not)[0]?.replace(/^./, (char) => char.toUpperCase())}</button>
+                                    <button className='symbol'>{posterWordItem[posterWord]?.replace(/^./, (char) => char.toUpperCase())}</button>
+                                    <button className='symbol'>Medallion</button>
                                 </div>
-                                : <></>}
-                        </>
-                        : <></>}
-                    <div className='title'>
-                        <span></span>
-                        <span>Solve</span>
-                        <span></span>
-                    </div>
-                    <div>
-                        <div className='big-image poster'></div>
-                        <div className='codes fill'
-                            style={{ margin: '0 1rem' }}>
-                            <button className='symbol'>Comb</button>
-                            <button className='symbol'>{locationAccompliceItem[locationAccomplice]?.item.replace(/^./, (char) => char.toUpperCase())}</button>
-                            <button className='symbol'>{lastWordItem[lastWord]?.filter((item) => item === locationAccompliceItem[locationAccomplice]?.not)[0]?.replace(/^./, (char) => char.toUpperCase())}</button>
-                            <button className='symbol'>{posterWordItem[posterWord]?.replace(/^./, (char) => char.toUpperCase())}</button>
-                            <button className='symbol'>Medallion</button>
-                        </div>
-                    </div>
-                    <div className='big-image zodiac'>
-                        <span className='zodiac-rat'></span>
-                        <span className='zodiac-ox'></span>
-                        <span className='zodiac-tiger'></span>
-                        <span className='zodiac-rabbit'></span>
-                        <span className='zodiac-dragon'></span>
-                        <span className='zodiac-snake'></span>
-                        <span className='zodiac-horse'></span>
-                        <span className='zodiac-goat'></span>
-                        <span className='zodiac-monkey'></span>
-                        <span className='zodiac-rooster'></span>
-                        <span className='zodiac-dog'></span>
-                        <span className='zodiac-pig'></span>
-                    </div>
+                            </div>
+                            <div className='big-image zodiac'>
+                                <span className='zodiac-rat'></span>
+                                <span className='zodiac-ox'></span>
+                                <span className='zodiac-tiger'></span>
+                                <span className='zodiac-rabbit'></span>
+                                <span className='zodiac-dragon'></span>
+                                <span className='zodiac-snake'></span>
+                                <span className='zodiac-horse'></span>
+                                <span className='zodiac-goat'></span>
+                                <span className='zodiac-monkey'></span>
+                                <span className='zodiac-rooster'></span>
+                                <span className='zodiac-dog'></span>
+                                <span className='zodiac-pig'></span>
+                            </div>
+                        </>}
                 </>
                 : <>
-                    {(hasShard && isBagCooked && (locationMystery !== ''))
+                    {(hasShard && isBagCooked)
                         ? <></>
                         : <Draggable nodeRef={refSideActivities}
                             cancel='button, .collapsible'>
@@ -598,53 +552,17 @@ const Kowakujo = ({ isKnower }) => {
                                     {(!hasShard)
                                         ? <li>
                                             <div className='side-activity'>
-                                                <span>Stables: Explosive when Lava is hard</span>
-                                                <button className='symbol'
+                                                <span>Explosive when Lava is Hard</span>
+                                                <button className='symbol answer'
                                                     onClick={() => setHasShard(true)}>Done</button>
-                                            </div>
-                                        </li>
-                                        : <></>}
-                                    {(locationMystery === '')
-                                        ? <li>
-                                            <div className='side-activity horizontal'>
-                                                <span>Where is the Mystery Box Coin?</span>
-                                                <div className='side-activity horizontal'>
-                                                    {locations.map((location) => {
-                                                        return <div className='side-activity'
-                                                            key={`location-mystery-box-coin-${location}`}>
-                                                            <button className='symbol long'
-                                                                style={{ flexWrap: 'wrap' }}
-                                                                onClick={() => handleLocationMystery(location)}>
-                                                                {location}
-                                                            </button>
-                                                            <button className='symbol'
-                                                                onClick={() => removeLocation(location)}>X</button>
-                                                        </div>
-                                                    })}
-                                                </div>
-                                            </div>
-                                        </li>
-                                        : <></>}
-                                    {(locationAccomplice === '')
-                                        ? <li>
-                                            <div className='side-activity horizontal'>
-                                                <span>Where is the Accomplice?</span>
-                                                <div className='side-activity horizontal'>
-                                                    <button className='symbol'
-                                                        onClick={() => handleLocationAccomplice('spawn')}>Spawn</button>
-                                                    <button className='symbol'
-                                                        onClick={() => handleLocationAccomplice('garden')}>Garden</button>
-                                                    <button className='symbol'
-                                                        onClick={() => handleLocationAccomplice('courtyard')}>Courtyard</button>
-                                                </div>
                                             </div>
                                         </li>
                                         : <></>}
                                     {(!isBagCooked)
                                         ? <li>
                                             <div className='side-activity'>
-                                                <span>Is the bag cooked?</span>
-                                                <button className='symbol'
+                                                <span>Is Pouch Cooked?</span>
+                                                <button className='symbol answer'
                                                     onClick={() => setIsBagCooked(true)}>Yes</button>
                                             </div>
                                         </li>
@@ -652,6 +570,22 @@ const Kowakujo = ({ isKnower }) => {
                                 </ul>
                             </div>
                         </Draggable>}
+                    <div className='popup'>
+                        <span className='title'>Useful Augments</span>
+                        <div className='banner'>
+                            <img className='field-upgrade'
+                                src='field-upgrades/tesla-storm.webp'
+                                alt='Field upgrade tesla storm'
+                                decoding='async'
+                                loading='lazy'/>
+                            <span className='tesla-storm'>Tesla Storm - Haywire</span>
+                            <img className='field-upgrade'
+                                src='field-upgrades/tesla-storm.webp'
+                                alt='Field upgrade tesla storm'
+                                decoding='async'
+                                loading='lazy'/>
+                        </div>
+                    </div>
                     {/* Starting Room */}
                     <div>
                         <div className='title'>
@@ -659,6 +593,11 @@ const Kowakujo = ({ isKnower }) => {
                             <span>Starting Room</span>
                             <span></span>
                         </div>
+                        <img className='big-image'
+                            src='/kowakujo/starting-room/spawn.webp'
+                            alt='Spawn'
+                            decoding='async'
+                            loading='lazy'/>
                         <div className='sub-title'>
                             <span>Tips & Tricks</span>
                             <div></div>
@@ -679,11 +618,39 @@ const Kowakujo = ({ isKnower }) => {
                             <div></div>
                         </div>
                         <ol>
-                            <li>Grab Carrot 1/4</li>
+                            <li><span className='optional'>[Optional]</span> Grab Carrot [1/4]</li>
+                            <img className='big-image'
+                                src='/kowakujo/starting-room/carrot-1.webp'
+                                alt='Carrot 1'
+                                decoding='async'
+                                loading='lazy'/>
                             <li>Travel to Staging Area</li>
-                            <ul>
-                                <li>Check for Bell</li>
-                            </ul>
+                            <img className='big-image'
+                                src='/kowakujo/starting-room/bell-1.webp'
+                                alt='Bell 1'
+                                decoding='async'
+                                loading='lazy'/>
+                            <li>Check for Bell</li>
+                            <li>Travel to Stables</li>
+                            <img className='big-image'
+                                src='/kowakujo/starting-room/bell-2.webp'
+                                alt='Bell 2'
+                                decoding='async'
+                                loading='lazy'/>
+                            <li>Check for Bell</li>
+                            <li>
+                                <span className='note-bag'>Use Explosive on Ceramic when Lava is Hard</span>
+                                <button className='symbol long'
+                                    onClick={() => setHasShard(true)}>Done</button>
+                            </li>
+                            <li><span className='note-rocks'>Shoot Floating Rocks When They Pass</span></li>
+                            <li>Travel to Training Area</li>
+                            <img className='big-image'
+                                src='/kowakujo/starting-room/bell-3.webp'
+                                alt='Bell 3'
+                                decoding='async'
+                                loading='lazy'/>
+                            <li>Check for Bell</li>
                         </ol>
                     </div>
                     {/* Capture the Flag 1/2 */}
@@ -693,28 +660,26 @@ const Kowakujo = ({ isKnower }) => {
                             <span>Capture the Flag 1/2</span>
                             <span></span>
                         </div>
+                        <img className='big-image'
+                            src='/kowakujo/capture-the-flag-1-2/flag-1.webp'
+                            alt='Flag 1'
+                            decoding='async'
+                            loading='lazy'/>
                         <div className='sub-title'>
                             <span>Steps</span>
                             <div></div>
                         </div>
                         <ol>
-                            <li>Travel to Stables</li>
-                            <ul>
-                                <li>Check for Bell</li>
-                            </ul>
-                            <li>
-                                <span className='note-rocks'>
-                                    Shoot floating rocks when you pass by them!
-                                </span>
-                            </li>
-                            <li>Travel to Training Area</li>
-                            <li>Check for Bell</li>
-                            <li>Capture the Flag</li>
-                            <li>Travel back to Spawn</li>
+                            <li>Capture Flag</li>
+                            <li>Travel to Spawn</li>
                             <li>Travel to Gate House</li>
-                            <ul>
-                                <li>Check for Cat Statue</li>
-                            </ul>
+                            <img className='big-image'
+                                src='/kowakujo/capture-the-flag-1-2/statue-1.webp'
+                                alt='Statue 1'
+                                decoding='async'
+                                loading='lazy'/>
+                            <li>Check for Cat Statue</li>
+                            <li>Travel to Garden</li>
                         </ol>
                     </div>
                     {/* Capture the Flag 2/2 */}
@@ -724,6 +689,11 @@ const Kowakujo = ({ isKnower }) => {
                             <span>Capture the Flag 2/2</span>
                             <span></span>
                         </div>
+                        <img className='big-image'
+                            src='/kowakujo/capture-the-flag-2-2/flower.webp'
+                            alt='Flower'
+                            decoding='async'
+                            loading='lazy'/>
                         <div className='sub-title'>
                             <div>
                                 <span>Steps</span>
@@ -731,7 +701,8 @@ const Kowakujo = ({ isKnower }) => {
                                     <span>[</span>
                                     <div className='subnote'>
                                         <span>Garden</span>
-                                        <span className='normal'>= Flower Garden</span>
+                                        <span className='normal'>=</span>
+                                        <span>Flower Garden</span>
                                     </div>
                                     <span>]</span>
                                 </div>
@@ -739,22 +710,48 @@ const Kowakujo = ({ isKnower }) => {
                             <div></div>
                         </div>
                         <ol>
-                            <li>Travel to Garden</li>
                             <li>Grab Flower</li>
-                            <li>Grab Carrot 2/4</li>
-                            <li>
-                                <span className='note-rocks'>
-                                    Shoot floating rocks when you pass by them!
-                                </span>
-                            </li>
+                            <li><span className='optional'>[Optional]</span> Grab Carrot [2/4]</li>
+                            <img className='big-image'
+                                src='/kowakujo/capture-the-flag-2-2/carrot-2.webp'
+                                alt='Carrot 2'
+                                decoding='async'
+                                loading='lazy'/>
                             <li>Travel to Kitchens</li>
+                            <img className='big-image'
+                                src='/kowakujo/capture-the-flag-2-2/statue-2.webp'
+                                alt='Statue 2'
+                                decoding='async'
+                                loading='lazy'/>
                             <li>Check for Cat Statue</li>
-                            <li>Grab Upgrade Cat Bomb 1/3</li>
-                            <li>Hit Apple</li>
-                            <li>Grab Carrot 3/4</li>
-                            <li>Grab Upgrade Cat Bomb 2/3</li>
-                            <li>Capture the Flag</li>
+                            <li>Grab Upgrade Cat Bomb Part [1/3]</li>
+                            <li>Melee Apple</li>
+                            <img className='big-image'
+                                src='/kowakujo/capture-the-flag-2-2/apple.webp'
+                                alt='Apple'
+                                decoding='async'
+                                loading='lazy'/>
+                            <li><span className='optional'>[Optional]</span> Grab Carrot [3/4]</li>
+                            <img className='big-image'
+                                src='/kowakujo/capture-the-flag-2-2/carrot-3.webp'
+                                alt='Carrot 3'
+                                decoding='async'
+                                loading='lazy'/>
+                            <li>Grab Upgrade Cat Bomb Part [2/3]</li>
+                            <li>Capture Flag</li>
+                            <img className='big-image'
+                                src='/kowakujo/capture-the-flag-2-2/flag-2.webp'
+                                alt='Flag 2'
+                                decoding='async'
+                                loading='lazy'/>
                             <li>Travel to Courtyard</li>
+                            <img className='big-image'
+                                src='/kowakujo/capture-the-flag-2-2/door.webp'
+                                alt='Door'
+                                decoding='async'
+                                loading='lazy'/>
+                            <li>Open Door</li>
+                            <li>Travel to Storage Rooms</li>
                         </ol>
                     </div>
                     {/* Power */}
@@ -764,6 +761,11 @@ const Kowakujo = ({ isKnower }) => {
                             <span>Power</span>
                             <span></span>
                         </div>
+                        <img className='big-image'
+                            src='/kowakujo/power/phd.webp'
+                            alt='PHD'
+                            decoding='async'
+                            loading='lazy'/>
                         <div className='sub-title'>
                             <div>
                                 <span>Steps</span>
@@ -771,11 +773,13 @@ const Kowakujo = ({ isKnower }) => {
                                     <span>[</span>
                                     <div className='subnote'>
                                         <span>PHD</span>
-                                        <span className='normal'>= PHD Flopper</span>
+                                        <span className='normal'>=</span>
+                                        <span>PHD Flopper</span>
                                     </div>
                                     <div className='subnote'>
                                         <span>PAP</span>
-                                        <span className='normal'>= Pack-a-Punch</span>
+                                        <span className='normal'>=</span>
+                                        <span>Pack-a-Punch</span>
                                     </div>
                                     <span>]</span>
                                 </div>
@@ -783,7 +787,6 @@ const Kowakujo = ({ isKnower }) => {
                             <div></div>
                         </div>
                         <ol>
-                            <li>Travel to Storage Rooms</li>
                             <li>
                                 <div className='image-list'>
                                     <span>Buy PHD</span>
@@ -795,15 +798,55 @@ const Kowakujo = ({ isKnower }) => {
                                 </div>
                             </li>
                             <li>Travel to Workshop</li>
-                            <li>Grab Doll</li>
-                            <li>Grab Carrot 4/4</li>
+                            <img className='big-image'
+                                src='/kowakujo/power/doll-1.webp'
+                                alt='Doll 1'
+                                decoding='async'
+                                loading='lazy'/>
+                            <li>Check for Doll</li>
+                            <li><span className='optional'>[Optional]</span> Grab Carrot [4/4]</li>
+                            <img className='big-image'
+                                src='/kowakujo/power/carrot-4.webp'
+                                alt='Carrot 4'
+                                decoding='async'
+                                loading='lazy'/>
+                            <li>Check for Doll</li>
                             <li>Travel to War Room</li>
+                            <img className='big-image'
+                                src='/kowakujo/power/cat-bomb.webp'
+                                alt='Cat bomb'
+                                decoding='async'
+                                loading='lazy'/>
                             <li>Craft Cat Bomb</li>
-                            <li>Grab Ceramic</li>
-                            <li>Grab Paper</li>
-                            <li>Turn on PAP</li>
+                            <li>Travel to Shogun's Sanctum</li>
+                            <img className='big-image'
+                                src='/kowakujo/power/pap-door.webp'
+                                alt='PAP door'
+                                decoding='async'
+                                loading='lazy'/>
+                            <li>Grab Ceramic and Paper</li>
+                            <li>Kill Oni and Grab Dropped Part</li>
+                            <li>Open Door</li>
+                            <li>Fill Seed</li>
+                            <img className='big-image'
+                                src='/kowakujo/power/seed.webp'
+                                alt='Seed'
+                                decoding='async'
+                                loading='lazy'/>
                             <li>Travel to Tenshu Entrance</li>
-                            <li>Grab Upgrade Cat Bomb 3/3</li>
+                            <img className='big-image'
+                                src='/kowakujo/power/upgrade-3.webp'
+                                alt='Upgrade 3'
+                                decoding='async'
+                                loading='lazy'/>
+                            <li>Reload at Arrow Spot</li>
+                            <li>Grab Upgrade Cat Bomb Part [3/3]</li>
+                            <li>Travel to War Room</li>
+                            <img className='big-image'
+                                src='/kowakujo/power/cat-bomb.webp'
+                                alt='Cat bomb'
+                                decoding='async'
+                                loading='lazy'/>
                             <li>Upgrade Cat Bomb</li>
                         </ol>
                     </div>
@@ -814,17 +857,23 @@ const Kowakujo = ({ isKnower }) => {
                             <span>Animal Violence</span>
                             <span></span>
                         </div>
+                        <img className='big-image'
+                            src='/kowakujo/animal-violence/cage.webp'
+                            alt='Cage'
+                            decoding='async'
+                            loading='lazy'/>
                         <div className='sub-title'>
                             <span>Steps</span>
                             <div></div>
                         </div>
                         <ol>
-                            <li>Get Cage</li>
+                            <li>Use PHD Bellow Cage</li>
+                            <li>Grab Cage</li>
                             <li>Throw Cage in Lava</li>
                             <li>Look for Fissure</li>
                             {(locationPaw === '')
-                                ? <ul>
-                                    <li>Where is the Fissure?</li>
+                                ? <>
+                                    <li>Where is Fissure?</li>
                                     <div className='codes wrap'>
                                         {locationsFissure.map((location) => {
                                             return <button className='symbol long'
@@ -834,7 +883,7 @@ const Kowakujo = ({ isKnower }) => {
                                             </button>
                                         })}
                                     </div>
-                                </ul>
+                                </>
                                 : <></>}
                             <li>
                                 <div className='image-list'>
@@ -847,14 +896,56 @@ const Kowakujo = ({ isKnower }) => {
                                 </div>
                             </li>
                             <li>Spill Blood on Paw Prints</li>
-                            <div className='codes'>
-                                <button className='symbol long'>{locationPaw}</button>
-                            </div>
+                            {(locationPaw === '')
+                                ? <></>
+                                : <div className='side-activity horizontal'>
+                                    <img className='big-image fill'
+                                        src={`/kowakujo/animal-violence/paw-${locationPaw.replace(/\s/, '-').toLowerCase()}.webp`}
+                                        alt='Cage'
+                                        decoding='async'
+                                        loading='lazy'/>
+                                    <button className='symbol fill big'>
+                                        {locationPaw}
+                                    </button>
+                                </div>}
                             <li>Kill Abomination</li>
                             <li>Ping Cat</li>
                             <li>Sneakily Grab Cat</li>
-                            <li>Travel to War Room</li>
-                            <li>Hit Cat Cube</li>
+                            <ul>
+                                <li>Crouch Walk</li>
+                                <li>Don't Shoot</li>
+                                <li>Don't Use Equipment</li>
+                                <li>Don't Step on Red Boards</li>
+                            </ul>
+                            <div className='codes'>
+                                <div className='side-activity horizontal'>
+                                    <img className='smaller-image'
+                                        src='/kowakujo/animal-violence/cat-spot-training-area.webp'
+                                        alt='Cat spot kitchens'
+                                        decoding='async'
+                                        loading='lazy'/>
+                                    <button className='symbol fill'>Training Area</button>
+                                </div>
+                                <div className='side-activity horizontal'>
+                                    <img className='smaller-image'
+                                        src='/kowakujo/animal-violence/cat-spot-kitchens-2.webp'
+                                        alt='Cat spot kitchens 2'
+                                        decoding='async'
+                                        loading='lazy'/>
+                                    <button className='symbol fill'>Kitchens</button>
+                                </div>
+                                <div className='side-activity horizontal'>
+                                    <img className='smaller-image'
+                                        src='/kowakujo/animal-violence/cat-spot-kitchens.webp'
+                                        alt='Cat spot kitchens'
+                                        decoding='async'
+                                        loading='lazy'/>
+                                    <button className='symbol fill'>Kitchens</button>
+                                </div>
+                            </div>
+                            <li>Travel to Shogun's Sanctum</li>
+                            <li>Put Cat in Cube</li>
+                            <li>Melee Cube After Every Pulse</li>
                             <li>
                                 Grab
                                 <span className='high-value-weapon'> Wonder Weapon</span>
@@ -868,15 +959,106 @@ const Kowakujo = ({ isKnower }) => {
                             <span>Light the Way</span>
                             <span></span>
                         </div>
+                        <img className='big-image'
+                            src='/kowakujo/light-the-way/entrance.webp'
+                            alt='Entrance'
+                            decoding='async'
+                            loading='lazy'/>
                         <div className='sub-title'>
                             <span>Steps</span>
                             <div></div>
                         </div>
                         <ol>
-                            <li>Light Lanterns</li>
-                            <ul>
-                                <li>Get Bag</li>
-                            </ul>
+                            <li>Quickly Light Lanterns by Shooting <span className='high-value-weapon'>Wonder Weapon</span> [11]</li>
+                            <div className='codes wrap'>
+                                <div className='side-activity horizontal'>
+                                    <img className='smaller-image'
+                                        src='/kowakujo/light-the-way/lantern-1.webp'
+                                        alt='Lantern 1'
+                                        decoding='async'
+                                        loading='lazy'/>
+                                    <button className='symbol fill'>Tenshu Entrance</button>
+                                </div>
+                                <div className='side-activity horizontal'>
+                                    <img className='smaller-image'
+                                        src='/kowakujo/light-the-way/lantern-2-3.webp'
+                                        alt='Lantern 2 and 3'
+                                        decoding='async'
+                                        loading='lazy'/>
+                                    <button className='symbol fill'>Courtyard</button>
+                                </div>
+                                <div className='side-activity horizontal'>
+                                    <img className='smaller-image'
+                                        src='/kowakujo/light-the-way/lantern-4.webp'
+                                        alt='Lantern 4'
+                                        decoding='async'
+                                        loading='lazy'/>
+                                    <button className='symbol fill'>Kitchens</button>
+                                </div>
+                                <div className='side-activity horizontal'>
+                                    <img className='smaller-image'
+                                        src='/kowakujo/light-the-way/lantern-5.webp'
+                                        alt='Lantern 5'
+                                        decoding='async'
+                                        loading='lazy'/>
+                                    <button className='symbol fill'>Garden</button>
+                                </div>
+                                <div className='side-activity horizontal'>
+                                    <img className='smaller-image'
+                                        src='/kowakujo/light-the-way/lantern-6.webp'
+                                        alt='Lantern 6'
+                                        decoding='async'
+                                        loading='lazy'/>
+                                    <button className='symbol fill'>Gatehouse</button>
+                                </div>
+                                <div className='side-activity horizontal'>
+                                    <img className='smaller-image'
+                                        src='/kowakujo/light-the-way/lantern-7.webp'
+                                        alt='Lantern 7'
+                                        decoding='async'
+                                        loading='lazy'/>
+                                    <button className='symbol fill'>Spawn</button>
+                                </div>
+                                <div className='side-activity horizontal'>
+                                    <img className='smaller-image'
+                                        src='/kowakujo/light-the-way/lantern-8.webp'
+                                        alt='Lantern 8'
+                                        decoding='async'
+                                        loading='lazy'/>
+                                    <button className='symbol fill'>Staging Area</button>
+                                </div>
+                                <div className='side-activity horizontal'>
+                                    <img className='smaller-image'
+                                        src='/kowakujo/light-the-way/lantern-9.webp'
+                                        alt='Lantern 9'
+                                        decoding='async'
+                                        loading='lazy'/>
+                                    <button className='symbol fill'>Stables</button>
+                                </div>
+                                <div className='side-activity horizontal'>
+                                    <img className='smaller-image'
+                                        src='/kowakujo/light-the-way/lantern-10.webp'
+                                        alt='Lantern 10'
+                                        decoding='async'
+                                        loading='lazy'/>
+                                    <button className='symbol fill'>Training Area</button>
+                                </div>
+                                <div className='side-activity horizontal'>
+                                    <img className='smaller-image'
+                                        src='/kowakujo/light-the-way/lantern-11.webp'
+                                        alt='Lantern 11'
+                                        decoding='async'
+                                        loading='lazy'/>
+                                    <button className='symbol fill'>Tea Garden</button>
+                                </div>
+                            </div>
+                            <li>Get Pouch by Charged Shot <span className='high-value-weapon'>Wonder Weapon</span></li>
+                            <img className='big-image'
+                                src='/kowakujo/light-the-way/pouch.webp'
+                                alt='Lantern 1'
+                                decoding='async'
+                                loading='lazy'/>
+                            <li><span className='note-bag'>When Fissure Appears, Stand In It to Cook Pouch</span></li>
                             <li>Travel to War Room</li>
                             <li className='note-dead'>HE'S DEAD</li>
                             {(confirmedDead === '')
@@ -896,17 +1078,32 @@ const Kowakujo = ({ isKnower }) => {
                             <span>Mask</span>
                             <span></span>
                         </div>
+                        <img className='big-image'
+                            src='/kowakujo/mask/kite.webp'
+                            alt='Kite'
+                            decoding='async'
+                            loading='lazy'/>
                         <div className='sub-title'>
                             <span>Steps</span>
                             <div></div>
                         </div>
                         <ol>
-                            <li>Kite to the right</li>
-                            <li>Grab Mask</li>
-                            <li>Kite back</li>
-                            <li>Go to Storage Rooms</li>
+                            <li>Use Kite and Hold Right</li>
+                            <img className='big-image'
+                                src='/kowakujo/mask/kite-mask.webp'
+                                alt='Kite'
+                                decoding='async'
+                                loading='lazy'/>
+                            <li>Grab Mask when Flying Pass</li>
+                            <li>Kite Back</li>
+                            <li>Travel to Storage Rooms</li>
+                            <img className='big-image'
+                                src='/kowakujo/mask/mask.webp'
+                                alt='Mask'
+                                decoding='async'
+                                loading='lazy'/>
                             <li>Place Mask</li>
-                            <li>Begin Game</li>
+                            <li>Play Simon Says by Interacting with Mask every Round</li>
                             <li>What Masks?</li>
                             {(selectedMasks.length >= 12)
                                 ? <></>
@@ -992,22 +1189,40 @@ const Kowakujo = ({ isKnower }) => {
                                 })}
                             </div>
                             <li>Interact with Blue Mask</li>
-                        </ol>
-                    </div>
-                    {/* Suspect */}
-                    <div>
-                        <div className='title'>
-                            <span></span>
-                            <span>Suspect</span>
-                            <span></span>
-                        </div>
-                        <div className='sub-title'>
-                            <span>Steps</span>
-                            <div></div>
-                        </div>
-                        <ol>
-                            <li>Get Suspect Items [3]</li>
-                            <li>Put on Evidence Table</li>
+                            <li>Get Suspect Items by Shooting [3]</li>
+                            <div className='codes'>
+                                <div className='side-activity horizontal'>
+                                    <img className='smaller-image'
+                                        src='/kowakujo/mask/suspect-1.webp'
+                                        alt='Suspect 1'
+                                        decoding='async'
+                                        loading='lazy'/>
+                                    <button className='symbol fill'>Workshop</button>
+                                </div>
+                                <div className='side-activity horizontal'>
+                                    <img className='smaller-image'
+                                        src='/kowakujo/mask/suspect-2.webp'
+                                        alt='Suspect 2'
+                                        decoding='async'
+                                        loading='lazy'/>
+                                    <button className='symbol fill'>Onsen Baths</button>
+                                </div>
+                                <div className='side-activity horizontal'>
+                                    <img className='smaller-image'
+                                        src='/kowakujo/mask/suspect-3.webp'
+                                        alt='Suspect 3'
+                                        decoding='async'
+                                        loading='lazy'/>
+                                    <button className='symbol fill'>Collapsed Study</button>
+                                </div>
+                            </div>
+                            <li>Travel to Meditation Room</li>
+                            <img className='big-image'
+                                src='/kowakujo/mask/evidence-table.webp'
+                                alt='Evidence table'
+                                decoding='async'
+                                loading='lazy'/>
+                            <li>Interact with Shelf then Table</li>
                         </ol>
                     </div>
                     {/* Accomplice */}
@@ -1017,6 +1232,11 @@ const Kowakujo = ({ isKnower }) => {
                             <span>Accomplice</span>
                             <span></span>
                         </div>
+                        <img className='big-image'
+                            src='/kowakujo/accomplice/coin.webp'
+                            alt='Coin'
+                            decoding='async'
+                            loading='lazy'/>
                         <div className='sub-title'>
                             <div>
                                 <span>Steps</span>
@@ -1024,7 +1244,8 @@ const Kowakujo = ({ isKnower }) => {
                                     <span>[</span>
                                     <div className='subnote'>
                                         <span>Garden</span>
-                                        <span className='normal'>= Flower Garden</span>
+                                        <span className='normal'>=</span>
+                                        <span>Flower Garden</span>
                                     </div>
                                     <span>]</span>
                                 </div>
@@ -1034,34 +1255,83 @@ const Kowakujo = ({ isKnower }) => {
                         <ol>
                             <li>Get Coin on Mystery Box</li>
                             <ul>
-                                <li>Throw Cat Bomb first</li>
-                                <div className='codes'>
-                                    <button className='symbol'>
-                                        {locationMystery}
-                                    </button>
-                                </div>
+                                <li>If Coin Is Not on Intial Mystery Box, Open Once Until Teddy Bear</li>
+                                <li>Next Box Will Have Coin</li>
+                                <li>Throw Cat Bomb on Mystery Box and Open</li>
                             </ul>
                             <li>Travel to Spawn</li>
                             <li>Interact with Coin Purse</li>
-                            <li>Grab a Water Bucket at Onsen or Cat Cafe</li>
-                            <li>Carefully Travel to Garden</li>
-                            <li>Water the Plants [3]</li>
+                            <li>Grab a Bucket and Fill with Water</li>
+                            <ul>
+                                <li>Walk While Holding Water Bucket</li>
+                                <li>Don't Touch Lava</li>
+                                <li>Don't Get Hit</li>
+                            </ul>
+                            <div className='codes wrap'>
+                                <div className='side-activity horizontal'>
+                                    <img className='medium-image'
+                                        src='/kowakujo/accomplice/bucket-onsen.webp'
+                                        alt='Bucket onsen'
+                                        decoding='async'
+                                        loading='lazy'/>
+                                    <button className='symbol fill'>Onsen</button>
+                                </div>
+                                <div className='side-activity horizontal'>
+                                    <img className='medium-image'
+                                        src='/kowakujo/accomplice/bucket-cafe.webp'
+                                        alt='Bucket cafe'
+                                        decoding='async'
+                                        loading='lazy'/>
+                                    <button className='symbol fill'>Cat Cafe</button>
+                                </div>
+                            </div>
+                            <li>Travel to Garden</li>
+                            <li>Water Plants [3]</li>
+                            <img className='big-image'
+                                src='/kowakujo/accomplice/plant-1-2.webp'
+                                alt='Plant 1 and 2'
+                                decoding='async'
+                                loading='lazy'/>
+                            <img className='big-image'
+                                src='/kowakujo/accomplice/plant-3.webp'
+                                alt='Plant 3'
+                                decoding='async'
+                                loading='lazy'/>
                             <li>Kill Gardener</li>
                             <ul>
-                                <li>Shoot glowing plants</li>
+                                <li>Shoot Regenerating Plants if Invulnerable [2]</li>
                             </ul>
+                            <img className='big-image'
+                                src='/kowakujo/accomplice/glowing-plant.webp'
+                                alt='Glowing plant'
+                                decoding='async'
+                                loading='lazy'/>
                             <li>Grab Shears</li>
                             <li>Travel to Kitchens</li>
                             <li>Activate Apple Zombie</li>
                             <li>Bring to Staging Area</li>
-                            <li>Kill in front of Window next to Lantern</li>
+                            <li>Kill in Front of Window</li>
+                            <img className='big-image'
+                                src='/kowakujo/accomplice/window.webp'
+                                alt='Window'
+                                decoding='async'
+                                loading='lazy'/>
                             <li>Kill Merchant</li>
                             <li>Grab Abacus</li>
                             <li>Travel to Training Area</li>
-                            <li>Throw 3 Decoys at Window</li>
+                            <img className='big-image'
+                                src='/kowakujo/accomplice/decoy.webp'
+                                alt='Decoy'
+                                decoding='async'
+                                loading='lazy'/>
+                            <li>Throw Decoys at Each Window [3]</li>
                             <li>Kill Noble</li>
+                            <ul>
+                                <li>Throw Grenades Back at Noble</li>
+                            </ul>
                             <li>Grab Hat</li>
-                            <li>Put on Evidence Table</li>
+                            <li>Interact with Shelf then Table</li>
+                            <li>Travel to Storage Rooms</li>
                         </ol>
                     </div>
                     {/* Poison */}
@@ -1071,16 +1341,32 @@ const Kowakujo = ({ isKnower }) => {
                             <span>Poison</span>
                             <span></span>
                         </div>
+                        <img className='big-image'
+                            src='/kowakujo/poison/scroll.webp'
+                            alt='Scroll'
+                            decoding='async'
+                            loading='lazy'/>
                         <div className='sub-title'>
                             <span>Steps</span>
                             <div></div>
                         </div>
                         <ol>
-                            <li>Travel to Storage Rooms</li>
                             <li>Melee Scrolls</li>
                             <li>Solve Lights Out</li>
                             <ul>
-                                <li>Chase the Lights</li>
+                                <li>Shooting Scroll Flips All Scrolls Around It</li>
+                                <li>Goal is Unflip All Scrolls</li>
+                                <li>Shoot Beneath Every Flipped Scroll Until Last Row</li>
+                                <li>Turn Last Row Into Combination of 1 and 0</li>
+                                <div className='codes wrap'>
+                                    <button className='symbol long'>1</button>
+                                    <button className='symbol long'>2</button>
+                                </div>
+                                <div className='codes wrap'>
+                                    <button className='symbol long'>Scroll Flipped</button>
+                                    <button className='symbol long'>Scroll Unflipped</button>
+                                </div>
+                                <li>Solve Code Combination</li>
                                 <div className='codes wrap'>
                                     <button className='symbol long'>100</button>
                                     <button className='symbol long'>010</button>
@@ -1093,28 +1379,86 @@ const Kowakujo = ({ isKnower }) => {
                                     <button className='symbol long'>2347</button>
                                     <button className='symbol long'>245</button>
                                 </div>
+                                <li>Shoot Scrolls According to Combination Code</li>
+                                <li>Examples</li>
+                                <div className='codes wrap'>
+                                    <button className='symbol long'>Code</button>
+                                    <button className='symbol long'>100</button>
+                                    <button className='symbol long'>110</button>
+                                </div>
+                                <div className='codes wrap'>
+                                    <button className='symbol long'>Scroll</button>
+                                    <button className='symbol long'>1267</button>
+                                    <button className='symbol long'>367</button>
+                                </div>
                             </ul>
-                            <li>Grab Pestle and Note</li>
+                            <li>Grab Pestle and Paper</li>
+                            <li>Travel to Courtyard</li>
+                            <li>Use Trap</li>
+                            <img className='big-image'
+                                src='/kowakujo/poison/trap-courtyard.webp'
+                                alt='Trap courtyard'
+                                decoding='async'
+                                loading='lazy'/>
+                            <li>Get 20~ Kills with Trap and Interact with Ghost</li>
+                            <img className='big-image'
+                                src='/kowakujo/poison/trap-ghost-courtyard.webp'
+                                alt='Trap ghost courtyard'
+                                decoding='async'
+                                loading='lazy'/>
+                            {(locationAccomplice === '')
+                                ? <div>
+                                    <li>Based on Dialogue, Was there Activity?</li>
+                                    <div className='codes'>
+                                        <button className='symbol long'
+                                            onClick={() => handleLocationAccomplice('courtyard')}>Yes</button>
+                                        <button className='symbol long'
+                                            onClick={(event) => event.currentTarget.parentElement.parentElement.remove()}>No</button>
+                                    </div>
+                                </div>
+                                : <></>}
                             <li>Travel to Kitchens</li>
+                            <img className='big-image'
+                                src='/kowakujo/poison/bowl.webp'
+                                alt='Bowl'
+                                decoding='async'
+                                loading='lazy'/>
                             <li>Put Pestle in Bowl</li>
-                            <li>Get Toxic kills</li>
+                            <li>Get Toxic Kills</li>
+                            <ul>
+                                <li><span className='high-value-weapon'>Wonder Weapon</span> Charged Shot</li>
+                                <li>
+                                    <div className='image-list'>
+                                        <span>Brain Rot</span>
+                                        <img className='ammo-mod'
+                                            src='/ammo-mods/brain-rot.webp'
+                                            alt='Ammo mod brain rot'
+                                            decoding='async'
+                                            loading='lazy'/>
+                                    </div>
+                                </li>
+                            </ul>
                             <li>Interact with Blue Bowl</li>
                             <li>Get Plum</li>
+                            <ul>
+                                <li>Melee Plum</li>
+                                <li>Jump on Dropped Plum [3]</li>
+                            </ul>
                             <li>Grab Pufferfish</li>
                             {(!isBagCooked)
                                 ? <>
                                     <li className='parent-note-bag'>
                                         <span className='note-bag'>
-                                            !!!!!! BAG IS NOT COOKED !!!!!!
+                                            !!!!!! POUCH IS NOT COOKED !!!!!!
                                         </span>
                                         {[...Array(10).keys()].map((number) => {
                                             return <span className='note-bag'
                                                 key={`cook-the-bag-${number}`}>
-                                                !!!!!!!!!! COOK THE BAG !!!!!!!!!!
+                                                !!!!!!!!!! COOK THE POUCH !!!!!!!!!!
                                             </span>
                                         })}
                                         <span className='note-bag'>
-                                            !!!!!! BAG IS NOT COOKED !!!!!!
+                                            !!!!!! POUCH IS NOT COOKED !!!!!!
                                         </span>
                                         <div className='codes'>
                                             <button className='symbol'
@@ -1126,11 +1470,19 @@ const Kowakujo = ({ isKnower }) => {
                                     </li>
                                 </>
                                 : <></>}
-                            <li>Melee Cherry Blossom Tree</li>
+                            <li>Melee Cherry Blossom Tree Until Pink</li>
+                            <ul>
+                                <li>Don't Get Hit</li>
+                            </ul>
                             <li>Travel to Tenshu Entrance</li>
-                            <li>Place Flower and Ash</li>
-                            <li>Create Cherry Tornado</li>
-                            <li>Put on Evidence Table</li>
+                            <img className='big-image'
+                                src='/kowakujo/poison/pot.webp'
+                                alt='Pot'
+                                decoding='async'
+                                loading='lazy'/>
+                            <li>Place Flower and Ash in Pot</li>
+                            <li>Create Tornado Near Pot by Running in Circles</li>
+                            <li>Interact with Shelf then Table</li>
                         </ol>
                     </div>
                     {/* Location */}
@@ -1140,26 +1492,53 @@ const Kowakujo = ({ isKnower }) => {
                             <span>Location</span>
                             <span></span>
                         </div>
+                        <img className='big-image'
+                            src='/kowakujo/location/ceramic.webp'
+                            alt='Scroll'
+                            decoding='async'
+                            loading='lazy'/>
                         <div className='sub-title'>
                             <span>Steps</span>
                             <div></div>
                         </div>
                         <ol>
-                            <li>Pick up Ceramic</li>
+                            <li>Grab Ceramic</li>
                             <li>Travel to Tea Garden</li>
+                            <img className='big-image'
+                                src='/kowakujo/location/bowl.webp'
+                                alt='Bowl'
+                                decoding='async'
+                                loading='lazy'/>
                             <li>Craft Bowl</li>
                             <li>Interact with Blue Bowl</li>
+                            <li>Grab Bowl</li>
                             <li>Travel to Cat Cafe</li>
-                            <li>Place on Serving Tray</li>
+                            <img className='big-image'
+                                src='/kowakujo/location/tray-cafe.webp'
+                                alt='Tray cafe'
+                                decoding='async'
+                                loading='lazy'/>
+                            <li>Place and Protect Bowl on Tray</li>
                             <li>Grab Whisk and Bowl</li>
                             <li>Travel to Collapsing Study</li>
-                            <li>Place on Serving Tray</li>
+                            <img className='big-image'
+                                src='/kowakujo/location/tray-study.webp'
+                                alt='Tray study'
+                                decoding='async'
+                                loading='lazy'/>
+                            <li>Place and Protect Bowl on Tray</li>
                             <li>Grab Brush and Bowl</li>
                             <li>Travel to War Room</li>
-                            <li>Place on Serving Tray</li>
-                            <li>Kill Dog</li>
+                            <img className='big-image'
+                                src='/kowakujo/location/tray-war.webp'
+                                alt='Tray war'
+                                decoding='async'
+                                loading='lazy'/>
+                            <li>Place and Protect Bowl on Tray</li>
+                            <li>Kill <span className='high-value-target'>Hellhound</span></li>
                             <li>Grab Horse</li>
-                            <li>Put on Evidence Table</li>
+                            <li>Interact with Shelf then Table</li>
+                            <li>Travel to Storage Rooms</li>
                         </ol>
                     </div>
                     {/* Motive */}
@@ -1169,6 +1548,11 @@ const Kowakujo = ({ isKnower }) => {
                             <span>Motive</span>
                             <span></span>
                         </div>
+                        <img className='big-image'
+                            src='/kowakujo/motive/clock.webp'
+                            alt='Clock'
+                            decoding='async'
+                            loading='lazy'/>
                         <div className='sub-title'>
                             <span>Steps</span>
                             <div></div>
@@ -1177,7 +1561,7 @@ const Kowakujo = ({ isKnower }) => {
                             {(!hasShard)
                                 ? <div className='parent-note-bag'>
                                     <span className='note-bag'>
-                                        !!! MISSING SHARD !!!!!!!!!!!!!!! MISSING SHARD !!!
+                                        !!!!!!!!!!!!!!!!!!!!!! MISSING CERAMIC !!!!!!!!!!!!!!!!!!!!!!
                                     </span>
                                     {[...Array(10).keys()].map((number) => {
                                         return  <span className='note-bag'
@@ -1186,7 +1570,7 @@ const Kowakujo = ({ isKnower }) => {
                                         </span>
                                     })}
                                     <span className='note-bag'>
-                                        !!! MISSING SHARD !!!!!!!!!!!!!!! MISSING SHARD !!!
+                                        !!!!!!!!!!!!!!!!!!!!!! MISSING CERAMIC !!!!!!!!!!!!!!!!!!!!!!
                                     </span>
                                     <div className='codes'>
                                         <button className='symbol'
@@ -1197,14 +1581,13 @@ const Kowakujo = ({ isKnower }) => {
                                     </div>
                                 </div>
                                 : <></>}
-                            <li>Travel to Storage Rooms</li>
                             <li>Interact with Clock</li>
                             {(codeClock.length >= 4)
                                 ? <></>
-                                : <ul>
-                                    <li>What are the hours?</li>
+                                : <>
+                                    <li>What Hours are Shown?</li>
                                     <div className='codes wrap'>
-                                        {[...Array(6).keys()].map((number) => {
+                                        {[...Array(12).keys()].map((number) => {
                                             return <button className='symbol'
                                                 key={`clock-hours-${number}`}
                                                 onClick={() => handlecodeClock(number + 1)}>
@@ -1212,11 +1595,16 @@ const Kowakujo = ({ isKnower }) => {
                                             </button>
                                         })}
                                     </div>
-                                </ul>}
+                                </>}
                             <li>Travel to Courtyard</li>
+                            <img className='big-image'
+                                src='/kowakujo/motive/symbol-courtyard.webp'
+                                alt='Symbol courtyard'
+                                decoding='async'
+                                loading='lazy'/>
                             {(locationNumber.courtyard === 0)
-                                ? <ul>
-                                    <li>What symbol?</li>
+                                ? <>
+                                    <li>What Symbol?</li>
                                     <div className='codes'>
                                         {currentNumbers.map((number) => {
                                             return <button className='symbols'
@@ -1226,12 +1614,17 @@ const Kowakujo = ({ isKnower }) => {
                                             </button>
                                         })}
                                     </div>
-                                </ul>
+                                </>
                                 : <></>}
                             <li>Travel to Stables</li>
+                            <img className='big-image'
+                                src='/kowakujo/motive/symbol-stables.webp'
+                                alt='Symbol stables'
+                                decoding='async'
+                                loading='lazy'/>
                             {(locationNumber.stables === 0)
-                                ? <ul>
-                                    <li>What symbol?</li>
+                                ? <>
+                                    <li>What Symbol?</li>
                                     <div className='codes'>
                                         {currentNumbers.map((number) => {
                                             return <button className='symbols'
@@ -1241,12 +1634,17 @@ const Kowakujo = ({ isKnower }) => {
                                             </button>
                                         })}
                                     </div>
-                                </ul>
+                                </>
                                 : <></>}
                             <li>Travel to Spawn</li>
+                            <img className='big-image'
+                                src='/kowakujo/motive/symbol-spawn.webp'
+                                alt='Symbol spawn'
+                                decoding='async'
+                                loading='lazy'/>
                             {(locationNumber.spawn === 0)
-                                ? <ul>
-                                    <li>What symbol?</li>
+                                ? <>
+                                    <li>What Symbol?</li>
                                     <div className='codes'>
                                         {currentNumbers.map((number) => {
                                             return <button className='symbols'
@@ -1256,12 +1654,17 @@ const Kowakujo = ({ isKnower }) => {
                                             </button>
                                         })}
                                     </div>
-                                </ul>
+                                </>
                                 : <></>}
                             <li>Travel to Garden</li>
+                            <img className='big-image'
+                                src='/kowakujo/motive/symbol-garden.webp'
+                                alt='Symbol garden'
+                                decoding='async'
+                                loading='lazy'/>
                             {(locationNumber.garden === 0)
-                                ? <ul>
-                                    <li>What symbol?</li>
+                                ? <>
+                                    <li>What Symbol?</li>
                                     <div className='codes'>
                                         {currentNumbers.map((number) => {
                                             return <button className='symbols'
@@ -1271,25 +1674,47 @@ const Kowakujo = ({ isKnower }) => {
                                             </button>
                                         })}
                                     </div>
-                                </ul>
+                                </>
                                 : <></>}
-                            <li>Do Assault Wave</li>
-                            <li>Travel to Staging Area</li>
+                            <li>Get and Complete Assault Wave</li>
+                            <li>During Assault Wave, Use Trap</li>
+                            <img className='big-image'
+                                src='/kowakujo/motive/trap-spawn.webp'
+                                alt='Trap spawn'
+                                decoding='async'
+                                loading='lazy'/>
+                            <li>Get 20~ Kills with Trap and Interact with Ghost</li>
+                            <img className='big-image'
+                                src='/kowakujo/motive/trap-ghost-spawn.webp'
+                                alt='Trap ghost spawn'
+                                decoding='async'
+                                loading='lazy'/>
+                            {(locationAccomplice === '')
+                                ? <div>
+                                    <li>Based on Dialogue, Was there Activity?</li>
+                                    <div className='codes'>
+                                        <button className='symbol long'
+                                            onClick={() => handleLocationAccomplice('spawn')}>Yes</button>
+                                        <button className='symbol long'
+                                            onClick={() => handleLocationAccomplice('garden')}>No</button>
+                                    </div>
+                                </div>
+                                : <></>}
+                            <li>When Assault Wave Finishes, Travel to Staging Area</li>
                             {(flagNumbers.length >= 6)
                                 ? <></>
-                                : <ul>
-                                    <li>What flag numbers?</li>
+                                : <>
+                                    <li>What Flags?</li>
                                     <div className='codes wrap'>
                                         {[...Array(6).keys()].map((number) => {
-                                            return <button className='symbol'
-                                                key={`flag-numbers-${number}`}
-                                                onClick={() => handleFlagNumbers(number + 1)}>
-                                                {number + 1}
-                                            </button>
+                                            return <button className='image flag'
+                                                style={{ backgroundImage: `url(/kowakujo/motive/flag-${number + 1}.webp)` }}
+                                                onClick={() => handleFlagNumbers(number + 1)}
+                                                key={`flag-numbers-${number}`}></button>
                                         })}
                                     </div>
-                                </ul>}
-                            <li>Input Flags</li>
+                                </>}
+                            <li>Grab and Place Flags</li>
                             <div className='codes wrap'>
                                 {Object.entries(locationNumber).map(([location, number], locationIndex) => {
                                     return <div className=''
@@ -1310,8 +1735,8 @@ const Kowakujo = ({ isKnower }) => {
                                 })}
                             </div>
                             <li>Travel to Storage Rooms</li>
-                            <li>Grab Medallion</li>
-                            <li>Put on Evidence Table</li>
+                            <li>Grab Medallion from Clock</li>
+                            <li>Interact wtih Evidence Table</li>
                         </ol>
                     </div>
                     {/* Solve */}
@@ -1321,47 +1746,33 @@ const Kowakujo = ({ isKnower }) => {
                             <span>Solve</span>
                             <span></span>
                         </div>
+                        <img className='big-image'
+                            src='/kowakujo/solve/incense-left.webp'
+                            alt='Incense left'
+                            decoding='async'
+                            loading='lazy'/>
                         <div className='sub-title'>
                             <span>Tips & Tricks</span>
                             <div></div>
                         </div>
                         <ul>
-                            <li>Use Left Incense if Needed</li>
+                            <li>Using Left Incense Push Zombies Away</li>
                         </ul>
                         <div className='sub-title'>
                             <span>Steps</span>
                             <div></div>
                         </div>
                         <ol>
-                            {(!locationAccomplice)
-                                ? <div className='parent-note-bag'>
-                                    <span className='note-bag'>
-                                        !!!!!!!!!!!!!!!!!!!!!! MISSING LOCATION FOR ACCOMPLICE !!!!!!!!!!!!!!!!!!!!!!
-                                    </span>
-                                    {[...Array(10).keys()].map((number) => {
-                                        return  <span className='note-bag'
-                                            key={`missing-ceramic-${number}`}>
-                                            !!! USE TRAP INTERACT WITH GHOST SPAWN GARDEN COURTYARD !!!
-                                        </span>
-                                    })}
-                                    <span className='note-bag'>
-                                        !!!!!!!!!!!!!!!!!!!!!! MISSING LOCATION FOR ACCOMPLICE !!!!!!!!!!!!!!!!!!!!!!
-                                    </span>
-                                    <div className='codes fill'>
-                                        <button className='symbol'
-                                            onClick={() => handleLocationAccomplice('spawn')}>Spawn</button>
-                                        <button className='symbol'
-                                            onClick={() => handleLocationAccomplice('garden')}>Garden</button>
-                                        <button className='symbol'
-                                            onClick={() => handleLocationAccomplice('courtyard')}>Courtyard</button>
-                                    </div>
-                                </div>
-                                : <></>}
-                            <li>Look at the far left note.</li>
+                            <li>Interact with Far Left Note</li>
+                            <img className='big-image'
+                                src='/kowakujo/solve/note-left.webp'
+                                alt='Note left'
+                                decoding='async'
+                                loading='lazy'/>
                             <ul>
                                 {(zodiacAnimal === '')
                                     ? <>
-                                        <li>What is the Time of Death?</li>
+                                        <li>What is Time of Death?</li>
                                         <div className='codes wrap'>
                                             {(zodiac.map((animal) => {
                                                 return <button className='symbol long'
@@ -1375,7 +1786,7 @@ const Kowakujo = ({ isKnower }) => {
                                     : <></>}
                                 {(lastWord === '')
                                     ? <>
-                                        <li>What is the last word?</li>
+                                        <li>What is Last Word?</li>
                                         <div className='codes'>
                                             <button className='symbol long'
                                                 onClick={() => setLastWord('plant')}>Plant</button>
@@ -1387,10 +1798,15 @@ const Kowakujo = ({ isKnower }) => {
                                     </>
                                     : <></>}
                             </ul>
-                            <li>Look at the far right note.</li>
+                            <li>Interact with Far Right Note</li>
+                            <img className='big-image'
+                                src='/kowakujo/solve/note-right.webp'
+                                alt='Note right'
+                                decoding='async'
+                                loading='lazy'/>
                             {(symptomHours === 0)
                                 ? <ul>
-                                    <li>What are symptom hours for {lastWordItem[lastWord]?.filter((item) => item === locationAccompliceItem[locationAccomplice]?.not)[0]?.replace(/^./, (char) => char.toUpperCase())}?</li>
+                                    <li>What are Symptom Hours for {lastWordItem[lastWord]?.filter((item) => item === locationAccompliceItem[locationAccomplice]?.not)[0]?.replace(/^./, (char) => char.toUpperCase())}?</li>
                                     <div className='codes'>
                                         <button className='symbol'
                                             onClick={() => handleSymptomHours(2)}>2</button>
@@ -1403,8 +1819,14 @@ const Kowakujo = ({ isKnower }) => {
                                 : <></>}
                             {(posterWord === '')
                                 ? <>
-                                    <li>What is on the poster?</li>
-                                    <div className='codes'>
+                                    <li>What is On Poster?</li>
+                                    <img className='big-image'
+                                        src='/kowakujo/solve/poster.webp'
+                                        alt='Poster'
+                                        decoding='async'
+                                        loading='lazy'/>
+                                    <div className='codes fill'
+                                        style={{ margin: '0 1rem 1rem' }}>
                                         <button className='symbol long'
                                             onClick={() => setPosterWord('mountain')}>Mountain</button>
                                         <button className='symbol long'
@@ -1414,7 +1836,7 @@ const Kowakujo = ({ isKnower }) => {
                                     </div>
                                 </>
                                 : <></>}
-                            <li>Input parts</li>
+                            <li>Grab and Place Parts</li>
                             <div className='big-image poster'></div>
                             <div className='codes fill'
                                 style={{ margin: '1rem' }}>
@@ -1424,7 +1846,13 @@ const Kowakujo = ({ isKnower }) => {
                                 <button className='symbol'>{posterWordItem[posterWord]?.replace(/^./, (char) => char.toUpperCase())}</button>
                                 <button className='symbol'>Medallion</button>
                             </div>
-                            <li>Move the hand</li>
+                            <li>Go to Zodiac Wheel</li>
+                            <img className='big-image'
+                                src='/kowakujo/solve/zodiac.webp'
+                                alt='Zodiac'
+                                decoding='async'
+                                loading='lazy'/>
+                            <li>Interact to Move Hand</li>
                             <div className='big-image zodiac'>
                                 <span className='zodiac-rat'></span>
                                 <span className='zodiac-ox'></span>
@@ -1443,6 +1871,18 @@ const Kowakujo = ({ isKnower }) => {
                             <li>Follow Orange Orb</li>
                             <li>Interact with Orange Orb</li>
                             <li>Kill Mini-Boss</li>
+                            <ul>
+                                <li>
+                                    <div className='image-list'>
+                                        <span>Tesla Storm with Haywire Helps</span>
+                                        <img className='field-upgrade'
+                                            src='/field-upgrades/tesla-storm.webp'
+                                            alt='Field upgrade tesla storm'
+                                            decoding='async'
+                                            loading='lazy'/>
+                                    </div>
+                                </li>
+                            </ul>
                         </ol>
                     </div>
                 </>}
