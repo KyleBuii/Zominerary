@@ -9,20 +9,222 @@ const mapNote = {
 
 const Totenreich = () => {
     const [codeNote, setCodeNote] = useState('');
+    const [boxNumber, setBoxNumber] = useState([]); /// [War Factory]
 
     const handleCodeNote = (note) => {
         setCodeNote(note);
     };
 
+    const handleBoxNumber = (number) => {
+        setBoxNumber((prev) => [...prev, number]);
+    };
+
     return (
         <section className='page'>
             <span className='main-title title-totenreich'>Totenreich</span>
+            {/* Starting Room */}
             <div>
                 <div className='title'>
                     <span></span>
                     <span>Starting Room</span>
                     <span></span>
                 </div>
+                <img className='big-image'
+                    src='/totenreich/starting-room/spawn.webp'
+                    alt='Spawn'
+                    decoding='async'
+                    loading='lazy'/>
+                <div className='sub-title'>
+                    <div>
+                        <span>Steps</span>
+                    </div>
+                    <div></div>
+                </div>
+                <ol>
+                    <li>Travel to Eidskallen Square</li>
+                </ol>
+            </div>
+            {/* Reclaim Power */}
+            <div>
+                <div className='title'>
+                    <span></span>
+                    <span>Reclaim Power</span>
+                    <span></span>
+                </div>
+                <img className='big-image'
+                    src='/totenreich/reclaim-power/rcxd.webp'
+                    alt='RCXD'
+                    decoding='async'
+                    loading='lazy'/>
+                <div className='sub-title'>
+                    <div>
+                        <span>Steps</span>
+                    </div>
+                    <div></div>
+                </div>
+                <ol>
+                    <li>Grab RCXD</li>
+                    <li>Travel to Fishery Island</li>
+                    <li>Travel to Skallen Market</li>
+                    <img className='big-image'
+                        src='/totenreich/reclaim-power/power-1.webp'
+                        alt='Power 1'
+                        decoding='async'
+                        loading='lazy'/>
+                    <li>Repair Power</li>
+                    <li>Travel to Fishery Island</li>
+                    <li>Travel to Core Foundry</li>
+                    <img className='big-image'
+                        src='/totenreich/reclaim-power/rcxd-spot.webp'
+                        alt='RCXD spot'
+                        decoding='async'
+                        loading='lazy'/>
+                    <li>Use RCXD Near Spot</li>
+                    <li>Jump to Boat</li>
+                    <img className='big-image'
+                        src='/totenreich/reclaim-power/rcxd-jump.webp'
+                        alt='RCXD jump'
+                        decoding='async'
+                        loading='lazy'/>
+                    <li>Drive Under Shutter and Blow Up Door</li>
+                    <li>Repair Power</li>
+                    <img className='big-image'
+                        src='/totenreich/reclaim-power/power-2.webp'
+                        alt='Power 2'
+                        decoding='async'
+                        loading='lazy'/>
+                    <li>Travel to Tyr's Foot</li>
+                </ol>
+            </div>
+            {/* GET OUT OF MY HEAD */}
+            <div>
+                <div className='title'>
+                    <span></span>
+                    <span>GET OUT OF MY HEAD</span>
+                    <span></span>
+                </div>
+                <img className='big-image'
+                    src='/totenreich/get-out-of-my-head/foot.webp'
+                    alt='Foot'
+                    decoding='async'
+                    loading='lazy'/>
+                <div className='sub-title'>
+                    <div>
+                        <span>Steps</span>
+                    </div>
+                    <div></div>
+                </div>
+                <ol>
+                    <li>Read Note If Present</li>
+                    {(codeNote === '')
+                        ? <>
+                            <li><span className='optional'>[Optional]</span> What is Second Word on Note?</li>
+                            <div className='codes'>
+                                <button className='symbol'
+                                    onClick={() => handleCodeNote('switch')}>
+                                    Switch
+                                </button>
+                                <button className='symbol'
+                                    onClick={() => handleCodeNote('replaced')}>
+                                    Replaced
+                                </button>
+                                <button className='symbol'
+                                    onClick={() => handleCodeNote('couldnt')}>
+                                    Couldn
+                                't</button>
+                                <button className='symbol'
+                                    onClick={() => handleCodeNote('pzgr')}>
+                                    PzGR
+                                </button>
+                            </div>
+                        </>
+                        : <></>}
+                    <li>Enter Tyr's Head</li>
+                    <img className='big-image'
+                        src='/totenreich/get-out-of-my-head/ejection.webp'
+                        alt='Ejection'
+                        decoding='async'
+                        loading='lazy'/>
+                    <li>Initiate Ejection</li>
+                    <li>Travel to Dry Dock</li>
+                    <li>Grab Admin Keycard</li>
+                    <li>Lower Wall</li>
+                    <img className='big-image'
+                        src='/totenreich/get-out-of-my-head/lower-wall.webp'
+                        alt='Lower wall'
+                        decoding='async'
+                        loading='lazy'/>
+                    {(codeNote === '')
+                        ? <>
+                            <li>Read Note</li>
+                            <li>What is Second Word on Note?</li>
+                            <div className='codes'>
+                                <button className='symbol'
+                                    onClick={() => handleCodeNote('switch')}>
+                                    Switch
+                                </button>
+                                <button className='symbol'
+                                    onClick={() => handleCodeNote('replaced')}>
+                                    Replaced
+                                </button>
+                                <button className='symbol'
+                                    onClick={() => handleCodeNote('couldnt')}>
+                                    Couldn
+                                't</button>
+                                <button className='symbol'
+                                    onClick={() => handleCodeNote('pzgr')}>
+                                    PzGR
+                                </button>
+                            </div>
+                        </>
+                        : <></>}
+                    <li>Wall Jump Off Wall to Grab Chain</li>
+                    <img className='big-image'
+                        src='/totenreich/get-out-of-my-head/chain.webp'
+                        alt='Chain'
+                        decoding='async'
+                        loading='lazy'/>
+                    <li>Travel to War Factory</li>
+                    <img className='big-image'
+                        src='/totenreich/get-out-of-my-head/admin-door.webp'
+                        alt='Admin door'
+                        decoding='async'
+                        loading='lazy'/>
+                    <li>Open Admin Door</li>
+                    <li>Grab Glock Drop Controller</li>
+                    <li>Read Box Number</li>
+                    <img className='big-image'
+                        src='/totenreich/get-out-of-my-head/box-war.webp'
+                        alt='Ejection'
+                        decoding='async'
+                        loading='lazy'/>
+                    <li>What Box Number?</li>
+                    {(!boxNumber[0])
+                        ? <div className='codes'>
+                            {Array.from({ length: 9 }, (_, i) => i + 1).map((number) => {
+                                return <button className='symbol'
+                                    onClick={() => handleBoxNumber(number)}
+                                    key={`war-factory-box-number-{number}`}>
+                                    {number}
+                                </button>
+                            })}
+                        </div>
+                        : <></>}
+                    <li>Travel to Storm Bridge</li>
+                </ol>
+            </div>
+            {/* Bear Hunt */}
+            <div>
+                <div className='title'>
+                    <span></span>
+                    <span>Bear Hunt</span>
+                    <span></span>
+                </div>
+                <img className='big-image'
+                    src='/totenreich/bear-hunt/chunks.webp'
+                    alt='Chunks'
+                    decoding='async'
+                    loading='lazy'/>
                 <div className='sub-title'>
                     <div>
                         <span>Steps</span>
@@ -30,7 +232,8 @@ const Totenreich = () => {
                             <span>[</span>
                             <div className='subnote'>
                                 <span>PAP</span>
-                                <span className='normal'>= Pack-a-Punch</span>
+                                <span className='normal'>=</span>
+                                <span className='normal'>Pack-a-Punch</span>
                             </div>
                             <span>]</span>
                         </div>
@@ -38,17 +241,220 @@ const Totenreich = () => {
                     <div></div>
                 </div>
                 <ol>
-                    <li>Repair Boxes</li>
-                    <li>Enter Tyr's Head</li>
-                    <li>Grab Admin Card</li>
-                    <li>Travel to War Factory</li>
-                    <li>Use Card</li>
-                    <li>Grab Glock Drop</li>
+                    <li>Grab Chunks</li>
+                    <li>Grab Fishing Rod</li>
+                    <li>Travel to Skallen Market</li>
+                    <img className='big-image'
+                        src='/totenreich/bear-hunt/chunks-spot.webp'
+                        alt='Chunks spot'
+                        decoding='async'
+                        loading='lazy'/>
+                    <li>Place Chunks</li>
                     <li>Travel to Fishery Island</li>
-                    <li>Turn on PAP</li>
+                    <li>Initiate Sync</li>
+                    <li>Travel to Room Left of PAP</li>
+                    <img className='big-image'
+                        src='/totenreich/bear-hunt/window.webp'
+                        alt='Window'
+                        decoding='async'
+                        loading='lazy'/>
+                    <li>Look Inside Window</li>
+                    <img className='big-image'
+                        src='/totenreich/bear-hunt/hallway.webp'
+                        alt='Hallway'
+                        decoding='async'
+                        loading='lazy'/>
+                    <li>Take Note of Number Above Green Triangles</li>
+                    <li>Look Around Room for Jars with Corrsponding Number to Letter</li>
+                    <div className='codes'>
+                        {[...Array(5).keys()].map((number) => {
+                            return <button className='symbol'
+                                key={`hallway-sign-${number}`}>
+                                {number + 1}
+                            </button>
+                        })}
+                    </div>
+                    <div className='codes'>
+                        {['A', 'B', 'C', 'D', 'E'].map((letter) => {
+                            return <button className='symbol'
+                                key={`hallway-sign-${letter}`}>
+                                {letter}
+                            </button>
+                        })}
+                    </div>
+                    <li>Grab Jar and Put On Machine [2]</li>
+                    <img className='big-image'
+                        src='/totenreich/bear-hunt/rcxd-room.webp'
+                        alt='RCXD room'
+                        decoding='async'
+                        loading='lazy'/>
+                    <li>Once Jar on Left Is Filled, Grab and Put on Claw</li>
+                    <li>Grab Necrospike</li>
+                    <li>Pick Lock</li>
+                    <li>Grab Uranium</li>
+                    <li>Travel to Burial Grounds</li>
+                    <img className='big-image'
+                        src='/totenreich/bear-hunt/chain-door.webp'
+                        alt='Chain door'
+                        decoding='async'
+                        loading='lazy'/>
+                    <li>Insert Chain and Open Door</li>
+                    <li>Push to Special Round</li>
+                    <li>Kill Ozkarron</li>
+                    <li>Grab Lantern</li>
+                    <li>Go Down Stairs</li>
                 </ol>
             </div>
+            {/* Infiltrate the Lighthouse */}
             <div>
+                <div className='title'>
+                    <span></span>
+                    <span>Infiltrate the Lighthouse</span>
+                    <span></span>
+                </div>
+                <img className='big-image'
+                    src='/totenreich/infiltrate-the-lighthouse/lantern-spot.webp'
+                    alt='Lantern spot'
+                    decoding='async'
+                    loading='lazy'/>
+                <div className='sub-title'>
+                    <div>
+                        <span>Steps</span>
+                    </div>
+                    <div></div>
+                </div>
+                <ol>
+                    <li>Place Lantern</li>
+                    <li>Solve by Interacting with Matching Symbol on Each Side in Order</li>
+                    <div className='codes wrap'>
+                        {['Left', 'Right', 'Back', 'Front'].map((direction) => {
+                            return <button className='symbol short'
+                                key={`lantern-solve-direction-${direction}`}>
+                                {direction}
+                            </button>
+                        })}
+                    </div>
+                    <div className='codes wrap'>
+                        <div className='side-activity horizontal'>
+                            <img className='smaller-image'
+                                src='/totenreich/infiltrate-the-lighthouse/alien.webp'
+                                alt='Alien'
+                                decoding='async'
+                                loading='lazy'/>
+                            <button className='symbol fill'>Alien</button>
+                        </div>
+                        <div className='side-activity horizontal'>
+                            <img className='smaller-image'
+                                src='/totenreich/infiltrate-the-lighthouse/fish.webp'
+                                alt='Fish'
+                                decoding='async'
+                                loading='lazy'/>
+                            <button className='symbol fill'>Fish</button>
+                        </div>
+                        <div className='side-activity horizontal'>
+                            <img className='smaller-image'
+                                src='/totenreich/infiltrate-the-lighthouse/horse.webp'
+                                alt='Horse'
+                                decoding='async'
+                                loading='lazy'/>
+                            <button className='symbol fill'>Horse</button>
+                        </div>
+                        <div className='side-activity horizontal'>
+                            <img className='smaller-image'
+                                src='/totenreich/infiltrate-the-lighthouse/human.webp'
+                                alt='Human'
+                                decoding='async'
+                                loading='lazy'/>
+                            <button className='symbol fill'>Human</button>
+                        </div>
+                        <div className='side-activity horizontal'>
+                            <img className='smaller-image'
+                                src='/totenreich/infiltrate-the-lighthouse/swan.webp'
+                                alt='Swan'
+                                decoding='async'
+                                loading='lazy'/>
+                            <button className='symbol fill'>Swan</button>
+                        </div>
+                        <div className='side-activity horizontal'>
+                            <img className='smaller-image'
+                                src='/totenreich/infiltrate-the-lighthouse/triangle.webp'
+                                alt='Triangle'
+                                decoding='async'
+                                loading='lazy'/>
+                            <button className='symbol fill'>Triangle</button>
+                        </div>
+                        <div className='side-activity horizontal'>
+                            <img className='smaller-image'
+                                src='/totenreich/infiltrate-the-lighthouse/ufo.webp'
+                                alt='UFO'
+                                decoding='async'
+                                loading='lazy'/>
+                            <button className='symbol fill'>UFO</button>
+                        </div>
+                        <div className='side-activity horizontal'>
+                            <img className='smaller-image'
+                                src='/totenreich/infiltrate-the-lighthouse/umbrella.webp'
+                                alt='Umbrella'
+                                decoding='async'
+                                loading='lazy'/>
+                            <button className='symbol fill'>Umbrella</button>
+                        </div>
+                    </div>
+                    <li>Follow and Aid Ghost</li>
+                    <li>On Second Aid Ghost Task, Use Glock Drop</li>
+                    <li>Train Around Glock Drop and Kill Floating Zombies</li>
+                    <li>If Successful, Grab Uranium, Otherwise Try Again When Free</li>
+                    <li>Parkour to Lighthouse</li>
+                    <li>Grab Crowbar</li>
+                    <img className='big-image'
+                        src='/totenreich/infiltrate-the-lighthouse/crowbar.webp'
+                        alt='Crowbar'
+                        decoding='async'
+                        loading='lazy'/>
+                    <li>Continue Upward</li>
+                    <li>At Top, Interact with Ladder</li>
+                    <li>Grab Wonder Weapon</li>
+                    <li>Push a Round</li>
+                    <li>Travel to Spawn</li>
+                </ol>
+            </div>
+            {/* Uranium Collection */}
+            {/* <div>
+                <div className='title'>
+                    <span></span>
+                    <span>Uranium Collection</span>
+                    <span></span>
+                </div>
+                <img className='big-image'
+                    src='/totenreich/starting-room/spawn.webp'
+                    alt='Spawn'
+                    decoding='async'
+                    loading='lazy'/>
+                <div className='sub-title'>
+                    <div>
+                        <span>Steps</span>
+                    </div>
+                    <div></div>
+                </div>
+                <ol>
+                    <li>Find Green Fish at Fishing Spots</li>
+                    <li>[Image of all fishing spots and green fish in view]</li>
+                    <li>While Looking at Fishing Spots, Interact with Box and Grab Flak Gun Round</li>
+                    <li>Travel to Lighthouse</li>
+                    <li>Insert Flak Gun Round</li>
+                    <li>[Image of cannon]</li>
+                    <li>Melee with Wonder Weapon</li>
+                    <li>Travel to Spawn</li>
+                    <li>Search Head</li>
+                    <li>[Image of head]</li>
+                    <li>Grab Transmitter</li>
+                    <li>Kill Irradiated Ravager [3]</li>
+                    <li>[Image of potential spawn spots]</li>
+                    <li>Grab Uranium</li>
+                </ol>
+            </div> */}
+
+            {/* <div>
                 <div className='title'>
                     <span></span>
                     <span>Crowbar</span>
@@ -88,7 +494,7 @@ const Totenreich = () => {
                     </div>
                     <li>Grab Flack Gun Round</li>
                 </ol>
-            </div>
+            </div> */}
         </section>
     );
 };
