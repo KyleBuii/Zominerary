@@ -1,4 +1,7 @@
 import { memo, useState } from 'react';
+import { IconContext } from 'react-icons';
+import { GoMoveToBottom, GoMoveToTop } from 'react-icons/go';
+import { IoIosArrowDown, IoIosArrowUp } from 'react-icons/io';
 import { BrowserRouter, Link, Route, Routes } from 'react-router';
 import AOTD from './AOTD';
 import Astra from './Astra';
@@ -7,22 +10,92 @@ import './Hotbar.scss';
 import Kowakujo from './Kowakujo';
 import Paradox from './Paradox';
 import Rex from './Rex';
-import Totenreich from './Totenreich';
 import SuperEasterEgg from './SuperEasterEgg';
+import Totenreich from './Totenreich';
+
+let arrayTitles = [];
 
 const Hotbar = () => {
     const [activeButton, setActiveButton] = useState('aotd');
+    const [currentJump, setCurrentJump] = useState(0);
     const [isSolo, setIsSolo] = useState(false);
     const [isKnower, setIsKnower] = useState(false);
     const [showSolver, setShowSolver] = useState(false);
 
     const handleClick = (name) => {
         if (name === activeButton) return;
+
         setActiveButton(name);
+        setCurrentJump(0);
+
+        arrayTitles.length = 0;
+    };
+
+    const handleJump = (direction) => {
+        switch (direction) {
+            case 'top':
+                window.scrollTo(0, 0);
+                setCurrentJump(0);
+                break;
+            case 'bottom':
+                document.querySelector('footer').scrollIntoView();
+                setCurrentJump(arrayTitles.length - 1);
+                break;
+            default: break;
+        };
+    };
+
+    const handleTitleJump = (direction) => {
+        if (arrayTitles.length === 0)
+            arrayTitles = [...document.querySelectorAll('.title')];
+
+        setCurrentJump((prev) => {
+            let calcJump;
+
+            switch (direction) {
+                case 'up':
+                    calcJump = (prev - 1 + arrayTitles.length) % arrayTitles.length;
+                    break;
+                case 'down':
+                    calcJump = (prev + 1) % arrayTitles.length;
+                    break;
+                default:
+                    return prev;
+            };
+
+            arrayTitles[calcJump].scrollIntoView();
+            return calcJump;
+        });
     };
 
     return (
         <BrowserRouter>
+            <section className='ui'>
+                <button className='ui-button'
+                    onClick={() => handleJump('top')}>
+                    <IconContext.Provider value={{ className: 'global-class-name' }}>
+                        <GoMoveToTop/>
+                    </IconContext.Provider>
+                </button>
+                <button className='ui-button'
+                    onClick={() => handleJump('bottom')}>
+                    <IconContext.Provider value={{ className: 'global-class-name' }}>
+                        <GoMoveToBottom/>
+                    </IconContext.Provider>
+                </button>
+                <button className='ui-button'
+                    onClick={() => handleTitleJump('up')}>
+                    <IconContext.Provider value={{ className: 'global-class-name' }}>
+                        <IoIosArrowUp/>
+                    </IconContext.Provider>
+                </button>
+                <button className='ui-button'
+                    onClick={() => handleTitleJump('down')}>
+                    <IconContext.Provider value={{ className: 'global-class-name' }}>
+                        <IoIosArrowDown/>
+                    </IconContext.Provider>
+                </button>
+            </section>
             <section className='hotbar'>
                 <Link to={'/aotd'}>
                     <div className={`aotd ${(activeButton === 'aotd') ? 'active' : ''}`}

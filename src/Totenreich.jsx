@@ -6,10 +6,12 @@ const mapNote = {
     couldnt  : 7,
     pzgr     : 9,
 };
+const locationBoxNumber = ['War Factory'];
 
 const Totenreich = () => {
     const [codeNote, setCodeNote] = useState('');
-    const [boxNumber, setBoxNumber] = useState([]); /// [War Factory]
+    const [boxNumber, setBoxNumber] = useState([]);
+    const [blinks, setBlinks] = useState([[-1, -1], [-1, -1]]);
 
     const handleCodeNote = (note) => {
         setCodeNote(note);
@@ -19,9 +21,33 @@ const Totenreich = () => {
         setBoxNumber((prev) => [...prev, number]);
     };
 
+    const handleBlinks = (set, position, number) => {
+        setBlinks((prev) => {
+            const newBlinks = [...prev];
+            newBlinks[set][position] = number;
+            return newBlinks;
+        });
+    };
+
     return (
         <section className='page'>
             <span className='main-title title-totenreich'>Totenreich</span>
+            <div className='popup'>
+                <span className='title'>Useful Augments</span>
+                <div className='banner'>
+                    <img className='field-upgrade'
+                        src='field-upgrades/tesla-storm.webp'
+                        alt='Field upgrade tesla storm'
+                        decoding='async'
+                        loading='lazy'/>
+                    <span className='tesla-storm'>Tesla Storm - Haywire</span>
+                    <img className='field-upgrade'
+                        src='field-upgrades/tesla-storm.webp'
+                        alt='Field upgrade tesla storm'
+                        decoding='async'
+                        loading='lazy'/>
+                </div>
+            </div>
             {/* Starting Room */}
             <div>
                 <div className='title'>
@@ -146,8 +172,9 @@ const Totenreich = () => {
                         decoding='async'
                         loading='lazy'/>
                     <li>Initiate Ejection</li>
-                    <li>Travel to Dry Dock</li>
+                    <li>Go in Pod with Zombie</li>
                     <li>Grab Admin Keycard</li>
+                    <li>Travel to Dry Dock</li>
                     <li>Lower Wall</li>
                     <img className='big-image'
                         src='/totenreich/get-out-of-my-head/lower-wall.webp'
@@ -204,7 +231,7 @@ const Totenreich = () => {
                             {Array.from({ length: 9 }, (_, i) => i + 1).map((number) => {
                                 return <button className='symbol'
                                     onClick={() => handleBoxNumber(number)}
-                                    key={`war-factory-box-number-{number}`}>
+                                    key={`war-factory-box-number-${number}`}>
                                     {number}
                                 </button>
                             })}
@@ -415,19 +442,18 @@ const Totenreich = () => {
                     <li>At Top, Interact with Ladder</li>
                     <li>Grab Wonder Weapon</li>
                     <li>Push a Round</li>
-                    <li>Travel to Spawn</li>
                 </ol>
             </div>
             {/* Uranium Collection */}
-            {/* <div>
+            <div>
                 <div className='title'>
                     <span></span>
                     <span>Uranium Collection</span>
                     <span></span>
                 </div>
                 <img className='big-image'
-                    src='/totenreich/starting-room/spawn.webp'
-                    alt='Spawn'
+                    src='/totenreich/uranium-collection/lighthouse.webp'
+                    alt='Lighthouse'
                     decoding='async'
                     loading='lazy'/>
                 <div className='sub-title'>
@@ -437,64 +463,315 @@ const Totenreich = () => {
                     <div></div>
                 </div>
                 <ol>
-                    <li>Find Green Fish at Fishing Spots</li>
-                    <li>[Image of all fishing spots and green fish in view]</li>
-                    <li>While Looking at Fishing Spots, Interact with Box and Grab Flak Gun Round</li>
+                    <li>Find Green Fish at Fishing Spots by Looking in Water When Fish Jumps</li>
+                    <div className='codes wrap'>
+                        <div className='side-activity horizontal'>
+                            <img className='smaller-image'
+                                src='/totenreich/uranium-collection/fish-lighthouse-1.webp'
+                                alt='Lighthouse 1'
+                                decoding='async'
+                                loading='lazy'/>
+                            <button className='symbol fill'>Lighthouse</button>
+                        </div>
+                        <div className='side-activity horizontal'>
+                            <img className='smaller-image'
+                                src='/totenreich/uranium-collection/fish-lighthouse-2.webp'
+                                alt='Lighthouse 2'
+                                decoding='async'
+                                loading='lazy'/>
+                            <button className='symbol fill'>Lighthouse</button>
+                        </div>
+                        <div className='side-activity horizontal'>
+                            <img className='smaller-image'
+                                src='/totenreich/uranium-collection/fish-spawn-1.webp'
+                                alt='Spawn 1'
+                                decoding='async'
+                                loading='lazy'/>
+                            <button className='symbol fill'>Spawn</button>
+                        </div>
+                        <div className='side-activity horizontal'>
+                            <img className='smaller-image'
+                                src='/totenreich/uranium-collection/fish-spawn-2.webp'
+                                alt='Spawn 2'
+                                decoding='async'
+                                loading='lazy'/>
+                            <button className='symbol fill'>Spawn</button>
+                        </div>
+                        <div className='side-activity horizontal'>
+                            <img className='smaller-image'
+                                src='/totenreich/uranium-collection/fish-square-1.webp'
+                                alt='Square 1'
+                                decoding='async'
+                                loading='lazy'/>
+                            <button className='symbol fill'>Eidskallen Square</button>
+                        </div>
+                        <div className='side-activity horizontal'>
+                            <img className='smaller-image'
+                                src='/totenreich/uranium-collection/fish-square-2.webp'
+                                alt='Square 2'
+                                decoding='async'
+                                loading='lazy'/>
+                            <button className='symbol fill'>Eidskallen Square</button>
+                        </div>
+                        <div className='side-activity horizontal'>
+                            <img className='smaller-image'
+                                src='/totenreich/uranium-collection/fish-island-1.webp'
+                                alt='Island 1'
+                                decoding='async'
+                                loading='lazy'/>
+                            <button className='symbol fill'>Fishery Island</button>
+                        </div>
+                        <div className='side-activity horizontal'>
+                            <img className='smaller-image'
+                                src='/totenreich/uranium-collection/fish-island-2.webp'
+                                alt='Island 2'
+                                decoding='async'
+                                loading='lazy'/>
+                            <button className='symbol fill'>Fishery Island</button>
+                        </div>
+                        <div className='side-activity horizontal'>
+                            <img className='smaller-image'
+                                src='/totenreich/uranium-collection/fish-foot.webp'
+                                alt='Foot'
+                                decoding='async'
+                                loading='lazy'/>
+                            <button className='symbol fill'>Tyr's Foot</button>
+                        </div>
+                        <div className='side-activity horizontal'>
+                            <img className='smaller-image'
+                                src='/totenreich/uranium-collection/fish-shoulder.webp'
+                                alt='Shoulder'
+                                decoding='async'
+                                loading='lazy'/>
+                            <button className='symbol fill'>Tyr's Shoulder</button>
+                        </div>
+                        <div className='side-activity horizontal'>
+                            <img className='smaller-image'
+                                src='/totenreich/uranium-collection/fish-dock.webp'
+                                alt='Dock'
+                                decoding='async'
+                                loading='lazy'/>
+                            <button className='symbol fill'>Dry Dock</button>
+                        </div>
+                    </div>
+                    <li>After Finding Green Fish, Find and Kill Irradiated Ravager Around Map [3]</li>
+                    <li>Grab Uranium</li>
+                    <li>Interact with Box and Grab Flak Gun Round</li>
+                    <div className='codes'>
+                        <button className='symbol'>{locationBoxNumber[boxNumber.indexOf(mapNote[codeNote])]}</button>
+                    </div>
                     <li>Travel to Lighthouse</li>
+                    <img className='big-image'
+                        src='/totenreich/uranium-collection/cannon.webp'
+                        alt='Cannon'
+                        decoding='async'
+                        loading='lazy'/>
                     <li>Insert Flak Gun Round</li>
-                    <li>[Image of cannon]</li>
                     <li>Melee with Wonder Weapon</li>
                     <li>Travel to Spawn</li>
+                    <img className='big-image'
+                        src='/totenreich/uranium-collection/search.webp'
+                        alt='Search'
+                        decoding='async'
+                        loading='lazy'/>
                     <li>Search Head</li>
-                    <li>[Image of head]</li>
                     <li>Grab Transmitter</li>
-                    <li>Kill Irradiated Ravager [3]</li>
-                    <li>[Image of potential spawn spots]</li>
-                    <li>Grab Uranium</li>
+                    <li>Travel to Tyr's Shoulder or Foot</li>
+                    <li>Enter Tyr's Head</li>
                 </ol>
-            </div> */}
-
-            {/* <div>
+            </div>
+            {/* Boom Boom Boom Boom Boom */}
+            <div>
                 <div className='title'>
                     <span></span>
-                    <span>Crowbar</span>
+                    <span>Boom Boom Boom Boom Boom</span>
                     <span></span>
                 </div>
+                <img className='big-image'
+                    src='/totenreich/boom-boom-boom-boom-boom/transmitter.webp'
+                    alt='Transmitter'
+                    decoding='async'
+                    loading='lazy'/>
                 <div className='sub-title'>
-                    <span>Steps</span>
+                    <div>
+                        <span>Steps</span>
+                    </div>
                     <div></div>
                 </div>
                 <ol>
-                    {(codeNote === '')
-                        ? <>
-                            <li>What is the second Word on the Note?</li>
-                            <div className='codes'>
-                                <button className='symbol'
-                                    onClick={() => handleCodeNote('switch')}>
-                                    Switch
-                                </button>
-                                <button className='symbol'
-                                    onClick={() => handleCodeNote('replaced')}>
-                                    Replaced
-                                </button>
-                                <button className='symbol'
-                                    onClick={() => handleCodeNote('couldnt')}>
-                                    Couldn
-                                't</button>
-                                <button className='symbol'
-                                    onClick={() => handleCodeNote('pzgr')}>
-                                    PzGR
-                                </button>
-                            </div>
-                        </>
+                    <li>Insert Transmitter</li>
+                    <li>Count Blinks on Both Sides [2 Sets]</li>
+                    {((blinks[0][0] === -1 || blinks[0][1] === -1) || (blinks[1][0] === -1 || blinks[1][1] === -1))
+                        ? <div className='codes wrap'>
+                            {(blinks[0][0] === -1 || blinks[0][1] === -1)
+                                ? <div className='codes'>
+                                    <div className='codes wrap'
+                                        style={{ visibility: (blinks[0][0] === -1) ? 'visible' : 'hidden' }}>
+                                        {[...Array(7).keys()].map((number) => {
+                                            return <button className='symbol'
+                                                onClick={() => handleBlinks(0, 0, number)}
+                                                key={`amplitude-set-1-${number}`}>
+                                                {number + 1}
+                                            </button>
+                                        })}
+                                    </div>
+                                    <div className='codes wrap'
+                                        style={{ visibility: (blinks[0][1] === -1) ? 'visible' : 'hidden' }}>
+                                        {[...Array(8).keys()].map((number) => {
+                                            return <button className='symbol'
+                                                onClick={() => handleBlinks(0, 1, number)}
+                                                key={`amplitude-set-1-${number}`}>
+                                                {number + 1}
+                                            </button>
+                                        })}
+                                    </div>
+                                </div>
+                                : <></>}
+                            {(blinks[1][0] === -1 || blinks[1][1] === -1)
+                                ? <div className='codes'>
+                                    <div className='codes wrap'
+                                        style={{ visibility: (blinks[1][0] === -1) ? 'visible' : 'hidden' }}>
+                                        {[...Array(7).keys()].map((number) => {
+                                            return <button className='symbol'
+                                                onClick={() => handleBlinks(1, 0, number)}
+                                                key={`amplitude-set-1-${number}`}>
+                                                {number + 1}
+                                            </button>
+                                        })}
+                                    </div>
+                                    <div className='codes wrap'
+                                        style={{ visibility: (blinks[1][1] === -1) ? 'visible' : 'hidden' }}>
+                                        {[...Array(8).keys()].map((number) => {
+                                            return <button className='symbol'
+                                                onClick={() => handleBlinks(1, 1, number)}
+                                                key={`amplitude-set-1-${number}`}>
+                                                {number + 1}
+                                            </button>
+                                        })}
+                                    </div>
+                                </div>
+                            : <></>}
+                        </div>
                         : <></>}
-                    <li>Open the Box</li>
-                    <div className='codes'>
-                        <button className='symbol'>{mapNote[codeNote]}</button>
-                    </div>
-                    <li>Grab Flack Gun Round</li>
+                    <li>Travel to Core Foundry</li>
+                    <img className='big-image'
+                        src='/totenreich/boom-boom-boom-boom-boom/rope.webp'
+                        alt='Rope'
+                        decoding='async'
+                        loading='lazy'/>
+                    <li>Defrost Rope with Wonder Weapon Melee or Molotov</li>
+                    <li>Go Up Rope</li>
+                    <li>Interact with Machine</li>
+                    <img className='big-image'
+                        src='/totenreich/boom-boom-boom-boom-boom/coordinates.webp'
+                        alt='Coordinates'
+                        decoding='async'
+                        loading='lazy'/>
+                    <li>Enter Amplitude and Frequency</li>
+                    <img className='big-image'
+                        src='/totenreich/boom-boom-boom-boom-boom/frequency.webp'
+                        alt='Frequency'
+                        decoding='async'
+                        loading='lazy'/>
+                    <li>If War Factory Didn't Blow Up, Enter Second Set</li>
+                    <li>Once Blown, Grab Wunderbarrage Controller</li>
+                    <img className='big-image'
+                        src='/totenreich/boom-boom-boom-boom-boom/controller.webp'
+                        alt='Controller'
+                        decoding='async'
+                        loading='lazy'/>
+                    <li>Travel to Location Between Dry Dock and Fjord Road</li>
+                    <img className='big-image'
+                        src='/totenreich/boom-boom-boom-boom-boom/door.webp'
+                        alt='Door'
+                        decoding='async'
+                        loading='lazy'/>
+                    <li>Use Wunderbarrage Controller on Door</li>
+                    <li>When Door Opens, Complete Claw Machine by Connecting Uranium Until Green</li>
+                    <img className='big-image'
+                        src='/totenreich/boom-boom-boom-boom-boom/claw-machine.webp'
+                        alt='Claw machine'
+                        decoding='async'
+                        loading='lazy'/>
+                    <li>Grab Core</li>
+                    <li>Travel to Spawn</li>
+                    <img className='big-image'
+                        src='/totenreich/boom-boom-boom-boom-boom/barrel-spot.webp'
+                        alt='Barrel spot'
+                        decoding='async'
+                        loading='lazy'/>
+                    <li>Place Core</li>
+                    <li>Start Charging</li>
+                    <img className='big-image'
+                        src='/totenreich/boom-boom-boom-boom-boom/generator.webp'
+                        alt='Generator'
+                        decoding='async'
+                        loading='lazy'/>
+                    <li>When Interrupted, Start Charging Again</li>
+                    <li>Grab Charged Core</li>
+                    <li>Travel to Storm Bridge</li>
+                    <img className='big-image'
+                        src='/totenreich/boom-boom-boom-boom-boom/barrel-spot-2.webp'
+                        alt='Barrel spot 2'
+                        decoding='async'
+                        loading='lazy'/>
+                    <li>Place Charged Core</li>
+                    <li>After Animation Finishes, Travel to Tyr's Foot</li>
+                    <img className='big-image'
+                        src='/totenreich/boom-boom-boom-boom-boom/shard.webp'
+                        alt='Shard'
+                        decoding='async'
+                        loading='lazy'/>
+                    <li>Grab Shard</li>
+                    <li>Travel to Church</li>
+                    <img className='big-image'
+                        src='/totenreich/boom-boom-boom-boom-boom/injection.webp'
+                        alt='Injection'
+                        decoding='async'
+                        loading='lazy'/>
+                    <li>Grab Disciple Injection</li>
+                    <li>Travel to Hall</li>
+                    <img className='big-image'
+                        src='/totenreich/boom-boom-boom-boom-boom/shard-spot.webp'
+                        alt='Shard spot'
+                        decoding='async'
+                        loading='lazy'/>
+                    <li>Place Shard</li>
+                    <li>Melee with Wonder Weapon</li>
+                    <li>Use Disciple Injection and Toss Zombies at Shard Spot</li>
+                    <li>Kill Vornaketh</li>
+                    <ul>
+                        <li>
+                            <div className='image-list'>
+                                <span>Tesla Storm with Haywire Helps</span>
+                                <img className='field-upgrade'
+                                    src='/field-upgrades/tesla-storm.webp'
+                                    alt='Field upgrade tesla storm'
+                                    decoding='async'
+                                    loading='lazy'/>
+                            </div>
+                        </li>
+                    </ul>
+                    <li>Grab Sunstone</li>
+                    <li>Travel to Church</li>
+                    <img className='big-image'
+                        src='/totenreich/boom-boom-boom-boom-boom/sunstone.webp'
+                        alt='Sunstone'
+                        decoding='async'
+                        loading='lazy'/>
+                    <li>Place Sunstone</li>
+                    <li>Melee with Wonder Weapon</li>
+                    <li>Look at Runes in Sky</li>
+                    <img className='big-image'
+                        src='/totenreich/boom-boom-boom-boom-boom/runes.webp'
+                        alt='Runes'
+                        decoding='async'
+                        loading='lazy'/>
+                    <li>Use Charged Attack with Wonder Weapon on Spots [3]</li>
+                    <li>Enter Tyr's Head</li>
+                    <li>Start Boss Fight</li>
                 </ol>
-            </div> */}
+            </div>
         </section>
     );
 };
