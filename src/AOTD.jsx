@@ -1787,12 +1787,13 @@ const AOTD = ({ isSolo, isKnower, showSolver }) => {
                                     </div>
                                 })}
                             </div>
-                            <li>Activate Box and Put Klaus on it</li>
+                            <li>Go Near Box and Put Klaus on it</li>
                             <img className='big-image'
                                 src='/aotd/lake-box.webp'
                                 alt='Lake box'
                                 decoding='async'
                                 loading='lazy'/>
+                            <li>Interact with Klaus to Start Boss Fight</li>
                         </ol>
                     </div>
                 </>}

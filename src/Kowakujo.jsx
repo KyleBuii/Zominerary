@@ -1759,7 +1759,18 @@ const Kowakujo = ({ isKnower, showSolver }) => {
                             <li>Using Left Incense Push Zombies Away</li>
                         </ul>
                         <div className='sub-title'>
-                            <span>Steps</span>
+                            <div>
+                                <span>Steps</span>
+                                <div className='note'>
+                                    <span>[</span>
+                                    <div className='subnote'>
+                                        <span>PAP</span>
+                                        <span className='normal'>=</span>
+                                        <span>Pack-a-Punch</span>
+                                    </div>
+                                    <span>]</span>
+                                </div>
+                            </div>
                             <div></div>
                         </div>
                         <ol>
@@ -1870,7 +1881,7 @@ const Kowakujo = ({ isKnower, showSolver }) => {
                             <li>Use Right Incense</li>
                             <li>Follow Orange Orb</li>
                             <li>Interact with Orange Orb</li>
-                            <li>Kill Mini-Boss</li>
+                            <li>Kill <span className='high-value-target'>Onryo</span></li>
                             <ul>
                                 <li>
                                     <div className='image-list'>
@@ -1883,6 +1894,7 @@ const Kowakujo = ({ isKnower, showSolver }) => {
                                     </div>
                                 </li>
                             </ul>
+                            <li>Interact with Flag in PAP Room to Start Boss Fight</li>
                         </ol>
                     </div>
                 </>}

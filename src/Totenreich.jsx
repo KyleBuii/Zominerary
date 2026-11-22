@@ -1,4 +1,5 @@
 import { memo, useState } from 'react';
+import { arrowOne, arrowThree, arrowTwo } from './Symbols';
 
 const mapNote = {
     switch   : 3,
@@ -327,7 +328,7 @@ const Totenreich = () => {
                         loading='lazy'/>
                     <li>Insert Chain and Open Door</li>
                     <li>Push to Special Round</li>
-                    <li>Kill Ozkarron</li>
+                    <li>Kill <span className='high-value-target'>Ozkarron</span></li>
                     <li>Grab Lantern</li>
                     <li>Go Down Stairs</li>
                 </ol>
@@ -440,7 +441,7 @@ const Totenreich = () => {
                         loading='lazy'/>
                     <li>Continue Upward</li>
                     <li>At Top, Interact with Ladder</li>
-                    <li>Grab Wonder Weapon</li>
+                    <li>Grab <span className={'high-value-weapon'}>Wonder Weapon</span></li>
                     <li>Push a Round</li>
                 </ol>
             </div>
@@ -567,7 +568,7 @@ const Totenreich = () => {
                         decoding='async'
                         loading='lazy'/>
                     <li>Insert Flak Gun Round</li>
-                    <li>Melee with Wonder Weapon</li>
+                    <li>Melee with <span className={'high-value-weapon'}>Wonder Weapon</span></li>
                     <li>Travel to Spawn</li>
                     <img className='big-image'
                         src='/totenreich/uranium-collection/search.webp'
@@ -659,7 +660,7 @@ const Totenreich = () => {
                         alt='Rope'
                         decoding='async'
                         loading='lazy'/>
-                    <li>Defrost Rope with Wonder Weapon Melee or Molotov</li>
+                    <li>Defrost Rope with <span className={'high-value-weapon'}>Wonder Weapon</span> Melee or Molotov</li>
                     <li>Go Up Rope</li>
                     <li>Interact with Machine</li>
                     <img className='big-image'
@@ -737,7 +738,7 @@ const Totenreich = () => {
                         decoding='async'
                         loading='lazy'/>
                     <li>Place Shard</li>
-                    <li>Melee with Wonder Weapon</li>
+                    <li>Melee with <span className={'high-value-weapon'}>Wonder Weapon</span></li>
                     <li>Use Disciple Injection and Toss Zombies at Shard Spot</li>
                     <li>Kill Vornaketh</li>
                     <ul>
@@ -760,16 +761,40 @@ const Totenreich = () => {
                         decoding='async'
                         loading='lazy'/>
                     <li>Place Sunstone</li>
-                    <li>Melee with Wonder Weapon</li>
+                    <li>Melee with <span className={'high-value-weapon'}>Wonder Weapon</span></li>
                     <li>Look at Runes in Sky</li>
                     <img className='big-image'
                         src='/totenreich/boom-boom-boom-boom-boom/runes.webp'
                         alt='Runes'
                         decoding='async'
                         loading='lazy'/>
-                    <li>Use Charged Attack with Wonder Weapon on Spots [3]</li>
-                    <li>Enter Tyr's Head</li>
-                    <li>Start Boss Fight</li>
+                    <li>Take Note of Symbol with Arrow Pointing to it [3]</li>
+                    <div className='codes'>
+                        <div className='side-activity horizontal'>
+                            <button className='symbol'>{arrowOne}</button>
+                            <button className='symbol'>1</button>
+                        </div>
+                        <div className='side-activity horizontal'>
+                            <button className='symbol'>{arrowTwo}</button>
+                            <button className='symbol'>2</button>
+                        </div>
+                        <div className='side-activity horizontal'>
+                            <button className='symbol'>{arrowThree}</button>
+                            <button className='symbol'>3</button>
+                        </div>
+                    </div>
+                    <li>Find Bonfire with Matching Symbol in Order and Use <span className={'high-value-weapon'}>Wonder Weapon</span> Charged Attack [3]</li>
+                    <img className='big-image'
+                        src='/totenreich/boom-boom-boom-boom-boom/bonfire.webp'
+                        alt='Bonfire'
+                        decoding='async'
+                        loading='lazy'/>
+                    <img className='big-image'
+                        src='/totenreich/boom-boom-boom-boom-boom/bonfire-2.webp'
+                        alt='Bonfire 2'
+                        decoding='async'
+                        loading='lazy'/>
+                    <li>Enter Tyr's Head and Press Button to Start Boss Fight</li>
                 </ol>
             </div>
         </section>

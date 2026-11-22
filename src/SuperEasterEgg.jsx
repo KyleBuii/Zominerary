@@ -641,6 +641,7 @@ const superEasterEgg = () => {
                     <li>Grab Warden Toy</li>
                     <li>Go to Shelf</li>
                     <li>Put Warden Toy</li>
+                    <li>Interact with Shelf to Start Boss Fight</li>
                 </ol>
             </div>
         </section>

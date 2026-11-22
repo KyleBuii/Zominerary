@@ -1233,6 +1233,7 @@ const Astra = ({ isKnower }) => {
                                 <button className='symbol'>{codePillar.indexOf(codeMarsPillar[3]) + 1 || 'S'}</button>
                                 <button className='symbol'>{codePillar.indexOf(codeMarsPillar[4]) + 1 || 'S'}</button>
                             </div>
+                            <li>Interact with Barrel Install Spot to Start Boss Fight</li>
                         </ol>
                     </div>
                 </>}

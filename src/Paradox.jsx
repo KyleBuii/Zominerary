@@ -870,6 +870,7 @@ const Paradox = ({ isKnower, showSolver }) => {
                             <li>Teleport to the Past</li>
                             <li>Shoot Clock Hands 2s~ Before Teleporting</li>
                             <li>Follow White Orb</li>
+                            <li>Interact with Yellow Orb at End to Start Boss Fight</li>
                         </ol>
                     </div>
                 </>}

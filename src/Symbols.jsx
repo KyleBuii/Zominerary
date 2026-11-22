@@ -328,56 +328,23 @@ export const symbolStatic = <svg viewBox='0 0 100 100'>
 //#endregion
 
 //#region Japanese Numbers
-export const ichi = (
-    <svg viewBox='0 0 100 100'>
-        <path
-            d='M20 50 Q50 43 80 50'
-            fill='none'
-            stroke='rgb(37, 44, 45)'
-            strokeWidth='7'
-            strokeLinecap='round'
-        />
-    </svg>
-);
+export const ichi = <svg viewBox='0 0 100 100'>
+    <path d='M20 50 Q50 43 80 50' fill='none' stroke='rgb(37, 44, 45)' strokeWidth='7' strokeLinecap='round'/>
+</svg>;
 
-export const ni = (
-    <svg viewBox='0 0 100 100'>
-        <path
-            d='M25 35 Q50 29 75 35 M20 65 Q50 58 80 65'
-            fill='none'
-            stroke='rgb(37, 44, 45)'
-            strokeWidth='7'
-            strokeLinecap='round'
-        />
-    </svg>
-);
+export const ni = <svg viewBox='0 0 100 100'>
+    <path d='M25 35 Q50 29 75 35 M20 65 Q50 58 80 65' fill='none' stroke='rgb(37, 44, 45)' strokeWidth='7' strokeLinecap='round'/>
+</svg>;
 
-export const san = (
-    <svg viewBox='0 0 100 100'>
-        <path
-            d='M25 30 Q50 24 75 30 M22 50 Q50 44 78 50 M25 70 Q50 64 75 70'
-            fill='none'
-            stroke='rgb(37, 44, 45)'
-            strokeWidth='7'
-            strokeLinecap='round'
-        />
-    </svg>
-);
+export const san = <svg viewBox='0 0 100 100'>
+    <path d='M25 30 Q50 24 75 30 M22 50 Q50 44 78 50 M25 70 Q50 64 75 70' fill='none' stroke='rgb(37, 44, 45)' strokeWidth='7' strokeLinecap='round'/>
+</svg>;
 
-export const yon = (
-    <svg viewBox='0 0 100 100'>
-        <text
-            x='50'
-            y='78'
-            textAnchor='middle'
-            fontSize='78'
-            fontFamily='serif'
-            fill='rgb(37, 44, 45)'
-        >
-            四
-        </text>
-    </svg>
-);
+export const yon = <svg viewBox='0 0 100 100'>
+    <text x='50' y='78' textAnchor='middle' fontSize='78' fontFamily='serif' fill='rgb(37, 44, 45)'>
+        四
+    </text>
+</svg>;
 //#endregion
 
 //#region Symbols Ashes of the Damned
@@ -386,38 +353,45 @@ export const symbolRightArrow = <svg viewBox='0 0 100 100'>
         <path d='M30 25 L70 50 L30 75'/>
     </g>
 </svg>;
+
 export const symbolHL = <svg viewBox='0 0 100 100'>
     <g fill='none' stroke='rgb(37, 44, 45)' strokeWidth='7' strokeLinecap='round' strokeLinejoin='round'>
         <path d='M75 25 V75 H25'/>
     </g>
 </svg>;
+
 export const symbolLDot = <svg viewBox='0 0 100 100'>
     <g fill='none' stroke='rgb(37, 44, 45)' strokeWidth='7' strokeLinecap='round' strokeLinejoin='round'>
         <path d='M25 25 V75 H75'/>
         <circle cx='55' cy='50' r='5' fill='rgb(37, 44, 45)' stroke='none'/>
     </g>
 </svg>;
+
 export const symbolLeftArrow = <svg viewBox='0 0 100 100'>
     <g fill='none' stroke='rgb(37, 44, 45)' strokeWidth='7' strokeLinecap='round' strokeLinejoin='round'>
         <path d='M70 25 L30 50 L70 75'/>
     </g>
 </svg>;
+
 export const symbolV = <svg viewBox='0 0 100 100'>
     <g fill='none' stroke='rgb(37, 44, 45)' strokeWidth='7' strokeLinecap='round' strokeLinejoin='round'>
         <path d='M25 25 L50 75 L75 25'/>
     </g>
 </svg>;
+
 export const symbolVDot = <svg viewBox='0 0 100 100'>
     <g fill='none' stroke='rgb(37, 44, 45)' strokeWidth='7' strokeLinecap='round' strokeLinejoin='round'>
         <path d='M25 25 L50 75 L75 25'/>
         <circle cx='50' cy='43' r='5' fill='rgb(37, 44, 45)' stroke='none'/>
     </g>
 </svg>;
+
 export const symbolL = <svg viewBox='0 0 100 100'>
     <g fill='none' stroke='rgb(37, 44, 45)' strokeWidth='7' strokeLinecap='round' strokeLinejoin='round'>
         <path d='M25 25 V75 H75'/>
     </g>
 </svg>;
+
 export const symbolCDot = <svg viewBox='0 0 100 100'>
     <g fill='none' stroke='rgb(37, 44, 45)' strokeWidth='7' strokeLinecap='round' strokeLinejoin='round'>
         <path d='M30 25 V75'/>
@@ -426,33 +400,39 @@ export const symbolCDot = <svg viewBox='0 0 100 100'>
         <circle cx='55' cy='50' r='5' fill='rgb(37, 44, 45)' stroke='none'/>
     </g>
 </svg>;
+
 export const symbolSquare = <svg viewBox='0 0 100 100'>
     <g fill='none' stroke='rgb(37, 44, 45)' strokeWidth='7' strokeLinecap='round' strokeLinejoin='round'>
         <rect x='25' y='25' width='50' height='50'/>
     </g>
 </svg>;
+
 export const symbolSquareDot = <svg viewBox='0 0 100 100'>
     <g fill='none' stroke='rgb(37, 44, 45)' strokeWidth='7' strokeLinecap='round' strokeLinejoin='round'>
         <rect x='25' y='25' width='50' height='50'/>
         <circle cx='50' cy='50' r='5' fill='rgb(37, 44, 45)' stroke='none'/>
     </g>
 </svg>;
+
 export const symbolArch = <svg viewBox='0 0 100 100'>
     <g fill='none' stroke='rgb(37, 44, 45)' strokeWidth='7' strokeLinecap='round' strokeLinejoin='round'>
         <path d='M25 75 V25 H75 V75'/>
     </g>
 </svg>;
+
 export const symbolVArchDot = <svg viewBox='0 0 100 100'>
     <g fill='none' stroke='rgb(37, 44, 45)' strokeWidth='7' strokeLinecap='round' strokeLinejoin='round'>
         <path d='M25 25 V75 H75 V25'/>
         <circle cx='50' cy='50' r='5' fill='rgb(37, 44, 45)' stroke='none'/>
     </g>
 </svg>;
+
 export const symbolVArch = <svg viewBox='0 0 100 100'>
     <g fill='none' stroke='rgb(37, 44, 45)' strokeWidth='7' strokeLinecap='round' strokeLinejoin='round'>
         <path d='M25 25 V75 H75 V25'/>
     </g>
 </svg>;
+
 export const symbolC = <svg viewBox='0 0 100 100'>
     <g fill='none' stroke='rgb(37, 44, 45)' strokeWidth='7' strokeLinecap='round' strokeLinejoin='round'>
         <path d='M30 25 V75'/>
@@ -460,28 +440,33 @@ export const symbolC = <svg viewBox='0 0 100 100'>
         <path d='M30 75 H70'/>
     </g>
 </svg>;
+
 export const symbolVHL = <svg viewBox='0 0 100 100'>
     <g fill='none' stroke='rgb(37, 44, 45)' strokeWidth='7' strokeLinecap='round' strokeLinejoin='round'>
         <path d='M75 75 V25 H25'/>
     </g>
 </svg>;
+
 export const symbolVHLDot = <svg viewBox='0 0 100 100'>
     <g fill='none' stroke='rgb(37, 44, 45)' strokeWidth='7' strokeLinecap='round' strokeLinejoin='round'>
         <path d='M75 75 V25 H25'/>
         <circle cx='50' cy='50' r='5' fill='rgb(37, 44, 45)' stroke='none'/>
     </g>
 </svg>;
+
 export const symbolVL = <svg viewBox='0 0 100 100'>
     <g fill='none' stroke='rgb(37, 44, 45)' strokeWidth='7' strokeLinecap='round' strokeLinejoin='round'>
         <path d='M25 75 V25 H75'/>
     </g>
 </svg>;
+
 export const symbolVLDot = <svg viewBox='0 0 100 100'>
     <g fill='none' stroke='rgb(37, 44, 45)' strokeWidth='7' strokeLinecap='round' strokeLinejoin='round'>
         <path d='M25 75 V25 H75'/>
         <circle cx='50' cy='50' r='5' fill='rgb(37, 44, 45)' stroke='none'/>
     </g>
 </svg>;
+
 export const symbolHCDot = <svg viewBox='0 0 100 100'>
     <g fill='none' stroke='rgb(37, 44, 45)' strokeWidth='7' strokeLinecap='round' strokeLinejoin='round'>
         <path d='M70 25 V75'/>
@@ -498,6 +483,7 @@ export const symbolMale = <svg viewBox='0 0 100 100'>
         <path d='M66 22 H78 V34'/>
     </g>
 </svg>;
+
 export const symbolUmbrella = <svg viewBox='0 0 100 100'>
     <g fill='none' stroke='rgb(37, 44, 45)' strokeWidth='6' strokeLinecap='round' strokeLinejoin='round'>
         <path d='M20 50 L40 30 L60 50 L40 70 Z'/>
@@ -505,12 +491,14 @@ export const symbolUmbrella = <svg viewBox='0 0 100 100'>
         <circle cx='84' cy='57' r='7'/>
     </g>
 </svg>;
+
 export const symbolTriangle = <svg viewBox='0 0 100 100'>
     <g fill='none' stroke='rgb(37, 44, 45)' strokeWidth='6' strokeLinecap='round' strokeLinejoin='round'>
         <path d='M15 32 H85 L50 78 Z'/>
         <path d='M38 55 L50 43 L62 55'/>
     </g>
 </svg>;
+
 export const symbolFemale = <svg viewBox='0 0 100 100'>
     <g fill='none' stroke='rgb(37, 44, 45)' strokeWidth='7' strokeLinecap='round'>
         <circle cx='50' cy='43' r='23'/>
@@ -518,6 +506,7 @@ export const symbolFemale = <svg viewBox='0 0 100 100'>
         <path d='M40 78 H60'/>
     </g>
 </svg>;
+
 export const symbolCircle = <svg viewBox='0 0 100 100'>
     <g fill='none' stroke='rgb(37, 44, 45)' strokeWidth='7' strokeLinecap='round' strokeLinejoin='round'>
         <circle cx='50' cy='50' r='29'/>
@@ -527,6 +516,7 @@ export const symbolCircle = <svg viewBox='0 0 100 100'>
         <path d='M70 67 L62 59'/>
     </g>
 </svg>;
+
 export const symbolCircleDot = <svg viewBox='0 0 100 100'>
     <g fill='none' stroke='rgb(37, 44, 45)' strokeWidth='7'>
         <circle cx='50' cy='50' r='29'/>
@@ -534,6 +524,7 @@ export const symbolCircleDot = <svg viewBox='0 0 100 100'>
 
     <circle cx='50' cy='50' r='8' fill='rgb(37, 44, 45)'/>
 </svg>;
+
 export const symbolCross = <svg viewBox='0 0 100 100'>
     <g fill='none' stroke='rgb(37, 44, 45)' strokeWidth='7' strokeLinecap='round'>
         <circle cx='50' cy='50' r='29'/>
@@ -541,18 +532,21 @@ export const symbolCross = <svg viewBox='0 0 100 100'>
         <path d='M21 50 H79'/>
     </g>
 </svg>;
+
 export const symbolLine = <svg viewBox='0 0 100 100'>
     <g fill='none' stroke='rgb(37, 44, 45)' strokeWidth='7' strokeLinecap='round'>
         <circle cx='50' cy='50' r='29'/>
         <path d='M21 50 H79'/>
     </g>
 </svg>;
+
 export const symbolHook = <svg viewBox='0 0 100 100'>
     <g fill='none' stroke='rgb(37, 44, 45)' strokeWidth='7' strokeLinecap='round'>
         <circle cx='43' cy='48' r='27'/>
         <path d='M63 67 L77 81'/>
     </g>
 </svg>;
+
 export const symbolThreeCircles = <svg viewBox='0 0 100 100'>
     <g fill='none' stroke='rgb(37, 44, 45)' strokeWidth='6'>
         <circle cx='50' cy='30' r='11'/>
@@ -560,6 +554,7 @@ export const symbolThreeCircles = <svg viewBox='0 0 100 100'>
         <circle cx='72' cy='63' r='11'/>
     </g>
 </svg>;
+
 export const symbolHalfCircle = <svg viewBox='0 0 100 100'>
     <g fill='none' stroke='rgb(37, 44, 45)' strokeWidth='6' strokeLinecap='round' strokeLinejoin='round'>
         <path d='M20 63 H80'/>
@@ -570,6 +565,7 @@ export const symbolHalfCircle = <svg viewBox='0 0 100 100'>
         <path d='M38 53 C38 35 62 35 62 53'/>
     </g>
 </svg>;
+
 export const symbolStar = <svg viewBox='0 0 100 100'>
     <g fill='none' stroke='rgb(37, 44, 45)' strokeWidth='6' strokeLinecap='round' strokeLinejoin='round'>
         <path d='M50 15 V85 M47 15 H53 M47 85 H53'/>
@@ -588,6 +584,7 @@ export const noteFirst = <svg viewBox='0 0 100 92'>
         <circle cx='49' cy='10' r='12' fill='rgb(225, 220, 195)' stroke='rgb(37, 44, 45)' strokeWidth='2'/>
     </g>
 </svg>;
+
 export const noteSecond = <svg viewBox='0 0 100 92'>
     <g strokeLinecap='round'>
         <path d='M4 10 H96 M4 28 H96 M4 46 H96 M4 64 H96 M4 82 H96' stroke='rgb(37, 44, 45)' strokeWidth='7'/>
@@ -595,6 +592,7 @@ export const noteSecond = <svg viewBox='0 0 100 92'>
         <circle cx='49' cy='19' r='12' fill='rgb(225, 220, 195)' stroke='rgb(37, 44, 45)' strokeWidth='2'/>
     </g>
 </svg>;
+
 export const noteThird = <svg viewBox='0 0 100 92'>
     <g strokeLinecap='round'>
         <path d='M4 10 H96 M4 28 H96 M4 46 H96 M4 64 H96 M4 82 H96' stroke='rgb(37, 44, 45)' strokeWidth='7'/>
@@ -602,6 +600,7 @@ export const noteThird = <svg viewBox='0 0 100 92'>
         <circle cx='49' cy='55' r='12' fill='rgb(225, 220, 195)' stroke='rgb(37, 44, 45)' strokeWidth='2'/>
     </g>
 </svg>;
+
 export const noteFourth = <svg viewBox='0 0 100 92'>
     <g strokeLinecap='round'>
         <path d='M4 10 H96 M4 28 H96 M4 46 H96 M4 64 H96 M4 82 H96' stroke='rgb(37, 44, 45)' strokeWidth='7'/>
@@ -609,11 +608,35 @@ export const noteFourth = <svg viewBox='0 0 100 92'>
         <circle cx='49' cy='28' r='12' fill='rgb(225, 220, 195)' stroke='rgb(37, 44, 45)' strokeWidth='2'/>
     </g>
 </svg>;
+
 export const noteFifth = <svg viewBox='0 0 100 92'>
     <g strokeLinecap='round'>
         <path d='M4 10 H96 M4 28 H96 M4 46 H96 M4 64 H96 M4 82 H96' stroke='rgb(37, 44, 45)' strokeWidth='7'/>
         <path d='M4 10 H96 M4 28 H96 M4 46 H96 M4 64 H96 M4 82 H96' stroke='rgb(225, 220, 195)' strokeWidth='3'/>
         <circle cx='49' cy='37' r='12' fill='rgb(225, 220, 195)' stroke='rgb(37, 44, 45)' strokeWidth='2'/>
+    </g>
+</svg>;
+//#endregion
+
+//#region Symbols Totenreich
+export const arrowOne = <svg viewBox='0 0 100 60'>
+    <g stroke='rgb(37, 44, 45)' strokeWidth='7' strokeLinecap='round' strokeLinejoin='round' fill='none'>
+        <path d='M5 30 H75 M75 30 L55 5 M75 30 L55 55'/>
+        <path d='M15 18 V42'/>
+    </g>
+</svg>;
+
+export const arrowTwo = <svg viewBox='0 0 100 60'>
+    <g stroke='rgb(37, 44, 45)' strokeWidth='7' strokeLinecap='round' strokeLinejoin='round' fill='none'>
+        <path d='M5 30 H85 M85 30 L60 5 M85 30 L60 55'/>
+        <path d='M15 18 V42 M30 18 V42'/>
+    </g>
+</svg>;
+
+export const arrowThree = <svg viewBox='0 0 100 60'>
+    <g stroke='rgb(37, 44, 45)' strokeWidth='7' strokeLinecap='round' strokeLinejoin='round' fill='none'>
+        <path d='M5 30 H95 M95 30 L65 5 M95 30 L65 55'/>
+        <path d='M15 18 V42 M30 18 V42 M45 18 V42'/>
     </g>
 </svg>;
 //#endregion
