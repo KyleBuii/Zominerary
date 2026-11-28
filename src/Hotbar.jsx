@@ -294,7 +294,7 @@ const Hotbar = () => {
                     }/>
                 <Route path='/totenreich'
                     element={
-                        <Totenreich/>
+                        <Totenreich isKnower={isKnower}/>
                     }/>
                 <Route path='/kowakujo'
                     element={
