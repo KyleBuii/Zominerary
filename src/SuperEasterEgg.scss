@@ -1,0 +1,202 @@
+.supereasteregg {
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: filter 0.5s;
+
+    .top, .bottom {
+        position: relative;
+        width: 2.2rem;
+        height: 1.5rem;
+        background-color: rgb(94, 86, 74);
+        border: 4px solid rgb(var(--button-border-color));
+        border-radius: 50% 50% 5px 5px;
+    }
+
+    .top {
+        &::before {
+            content: '';
+            position: absolute;
+            top: -6px;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 1.4rem;
+            height: 0.7rem;
+            background-color: rgb(94, 86, 74);
+            border: 4px solid rgb(var(--button-border-color));
+            border-bottom: none;
+            border-radius: 5px 5px 0 0;
+        }
+    }
+    
+    .bottom {
+        height: 1rem;
+        top: -8px;
+        border-radius: 5px;
+    }
+
+    .core {
+        z-index: 1;
+        position: relative;
+        top: -4px;
+        width: 2rem;
+        height: 2.8rem;
+        background:
+            radial-gradient(
+                circle
+                ,rgba(255, 244, 219, 1) 0%
+                , rgba(247, 211, 144, 1) 50%
+                , rgba(240, 177, 107, 1) 100%
+            );
+        border: 4px solid rgb(var(--button-border-color));
+        border-top: none;
+        border-bottom: none;
+        box-sizing: border-box;
+        box-shadow:
+            inset 0 6.5px 0 rgb(94, 86, 74),
+            inset 0 -6.5px 0 rgb(94, 86, 74);
+    }
+
+    .accessory {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+
+        .tube {
+            position: absolute;
+            top: -19px;
+            left: 7px;
+            width: 0.2rem;
+            height: 0.4rem;
+            border: 4px solid rgb(72, 73, 66);
+            border-bottom: none;
+            border-radius: 50% 50% 0 0;
+
+            &:nth-child(1) {
+                transform: rotate(-6deg);
+            }
+
+            &:nth-child(2) {
+                left: 22px;
+            }
+        }
+
+        .timer {
+            position: absolute;
+            top: -12px;
+            right: 6px;
+            width: 0.5rem;
+            height: 0.5rem;
+            background-color: rgb(126, 113, 104);
+            border: 2px solid rgb(37, 44, 45);
+            border-radius: 100%;
+
+            &::before {
+                content: '';
+                position: absolute;
+                inset: 50%;
+                transform: translate(-50%, -50%);
+                width: 0.3rem;
+                height: 0.1rem;
+                background-color: black;
+                border-radius: 5px;
+            }
+        }
+
+        .handle {
+            position: absolute;
+            left: -6px;
+            top: -5px;
+            width: 1.5rem;
+            height: 0.3rem;
+            background-color: rgb(109, 105, 93);
+            border: 2px solid rgb(var(--button-border-color));
+            border-radius: 2px;
+
+            &::before {
+                content: '';
+                position: absolute;
+                top: 1px;
+                right: 3px;
+                width: 0.2rem;
+                height: 0.2rem;
+                background-color: rgb(237, 93, 59);
+                border-radius: 100%;
+            }
+        }
+        
+        .sidebeams {
+            &::before, &::after {
+                z-index: 1;
+                content: '';
+                position: absolute;
+                top: 50%;
+                transform: translate(0, -50%);
+                width: 0.1rem;
+                height: 3.3rem;
+                background-color: rgb(109, 105, 93);
+                border: 2px solid rgb(var(--button-border-color));
+            }
+            
+            &::before {
+                left: -1.5px;
+                border-top-left-radius: 50%;
+                border-bottom-left-radius: 50%;
+            }
+            
+            &::after {
+                right: -1.5px;
+                border-top-right-radius: 50%;
+                border-bottom-right-radius: 50%;
+            }
+        }
+
+        .wires {
+            z-index: 1;
+            position: absolute;
+            bottom: 25px;
+        }
+
+        .wire {
+            position: absolute;
+            left: 0;
+            top: -17px;
+            width: 0.2rem;
+            height: 0.6rem;
+            border: 4px solid rgb(79, 81, 72);
+
+            &:nth-of-type(1) {
+                left: 10px;
+                border-right: none;
+                border-radius: 50% 0 0 50%;
+                transform: rotate(10deg);
+            }
+
+            &:nth-of-type(2) {
+                left: 15px;
+                height: 1rem;
+                border-right: none;
+                border-radius: 50% 0 0 50%;
+            }
+
+            &:nth-of-type(3) {
+                left: 30px;
+                width: 0.6rem;
+                height: 0.8rem;
+                border-left: none;
+                border-radius: 0 50% 50% 0;
+            }
+        }
+    }
+
+    &.active {
+        filter: drop-shadow(0 0 2px rgb(188, 138, 58))
+                drop-shadow(0 0 4px rgb(188, 138, 58))
+                drop-shadow(0 0 8px rgb(188, 138, 58));
+    }
+}

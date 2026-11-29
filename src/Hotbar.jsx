@@ -255,17 +255,23 @@ const Hotbar = () => {
                     </div>
                 </Link>
                 <Link to={'/superee'}>
-                    <div className={`skull ${(activeButton === 'superee') ? 'active' : ''}`}
+                    <div className={`supereasteregg ${(activeButton === 'superee') ? 'active' : ''}`}
                         onClick={() => handleClick('superee')}>
-                        <div className='face'>
-                            <div className='eyes'>
-                                <span className='eye'></span>
-                                <span className='eye'></span>
+                        <span className='button-text'>Super Easter Egg</span>
+                        <div className='top'></div>
+                        <div className='core'></div>
+                        <div className='bottom'></div>
+                        <div className='accessory'>
+                            <div className='tube'></div>
+                            <div className='tube'></div>
+                            <div className='timer'></div>
+                            <div className='handle'></div>
+                            <div className='sidebeams'></div>
+                            <div className='wires'>
+                                <div className='wire'></div>
+                                <div className='wire'></div>
+                                <div className='wire'></div>
                             </div>
-                            <span className='nose'></span>
-                        </div>
-                        <div className='jaw'>
-                            <div className='teeth'></div>
                         </div>
                     </div>
                 </Link>
