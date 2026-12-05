@@ -477,6 +477,42 @@ button {
     gap: 0.5rem;
 }
 
+.connect-list-item {
+    position: relative;
+    margin-left: 1.75rem;
+
+    &::before {
+        content: '';
+        position: absolute;
+        left: -2.95rem;
+        width: 4px;
+        height: 100%;
+        background-color: rgb(170, 166, 148);
+    }
+
+    &.double-number {
+        margin-left: 2.75rem;
+
+        &::before {
+            left: -3.95rem;
+        }
+    }
+
+    &.first-connect {
+        &::before {
+            margin-top: 9px;
+            border-radius: 5px 5px 0 0;
+        }
+    }
+    
+    &.last-connect {
+        &::before {
+            height: 85%;
+            border-radius: 0 0 5px 5px;
+        }
+    }
+}
+
 .collapsible {
     cursor: pointer;
     position: relative;

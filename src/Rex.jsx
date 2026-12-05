@@ -4,6 +4,235 @@ const Rex = () => {
     return (
         <section className='page'>
             <span className='main-title title-rex'>Rex Infernus</span>
+            {/* Starting Room */}
+            <div>
+                <div className='title'>
+                    <span></span>
+                    <span>Starting Room</span>
+                    <span></span>
+                </div>
+                <div className='sub-title'>
+                    <div>
+                        <span>Steps</span>
+                    </div>
+                    <div></div>
+                </div>
+                <ol>
+                    <li>Push Rounds [3]</li>
+                    <li>Pickup Phone</li>
+                    <li>Enter Portal</li>
+                </ol>
+            </div>
+            {/* Skull Chasing */}
+            <div>
+                <div className='title'>
+                    <span></span>
+                    <span>Skull Chasing</span>
+                    <span></span>
+                </div>
+                <div className='sub-title'>
+                    <div>
+                        <span>Steps</span>
+                    </div>
+                    <div></div>
+                </div>
+                <ol>
+                    <li>Place World Seed</li>
+                    <li>Follow and Kill Skull [2]</li>
+                    <li className='connect-list-item first-connect'>Shoot Skull Until It Blows Up</li>
+                    <li className='connect-list-item'>Grab Flame from Cauldron</li>
+                    <li className='connect-list-item'>Travel to Nexus Forge</li>
+                    <li className='connect-list-item'>Shoot Flame in Cauldron</li>
+                    <li className='connect-list-item last-connect'>Turn Wheel</li>
+                    <li>Shoot Ball Until It Falls</li>
+                    <li>Push a Round</li>
+                    <li>Look at Yellow House and Take Note of Symbol Position</li>
+                    <li>Push a Round for New Symbol</li>
+                    <li>Click Symbols In Order [4]</li>
+                </ol>
+            </div>
+            {/* Grab the Orb */}
+            <div>
+                <div className='title'>
+                    <span></span>
+                    <span>Grab the Orb</span>
+                    <span></span>
+                </div>
+                <div className='sub-title'>
+                    <div>
+                        <span>Steps</span>
+                    </div>
+                    <div></div>
+                </div>
+                <ol>
+                    <li>Travel to Caltheris Main Chamber</li>
+                    <li>Stand on Plate and Shoot Red Targets [4]</li>
+                    <li>Plate 1 → Front</li>
+                    <li>Plate 2 → Front and Both Sides</li>
+                    <li>Plate 3 → Behind</li>
+                    <li>Plate 4 → Right</li>
+                    <li>Interact with Orbs and Lantern</li>
+                    <li>Interacting with Lantern Every Round Spawns Orbs</li>
+                    <li>Keep Interacting with Orbs Until Thread Drops</li>
+                    <li>Use Grapple to Pull In Orbs</li>
+                    <li>Once Thread Drops, Travel to Caltheris Main Chamber</li>
+                    <li>Place Thread In Cauldron</li>
+                </ol>
+            </div>
+            {/* Hammer Time */}
+            <div>
+                <div className='title'>
+                    <span></span>
+                    <span>Hammer Time</span>
+                    <span></span>
+                </div>
+                <div className='sub-title'>
+                    <div>
+                        <span>Steps</span>
+                    </div>
+                    <div></div>
+                </div>
+                <ol>
+                    <li>Travel to Dravakar Main Chamber</li>
+                    <li>Explode Wall and Grab Fracture</li>
+                    <li>Travel to Dravakar Sanctuary</li>
+                    <li>Interact with Wall</li>
+                    <li>What are Last Words?</li>
+                    <li>Hit Switches that Amount of Times</li>
+                    <li>Interact with Middle Switch</li>
+                    <li>
+                        <div className='image-list'>
+                            <span>Buy Shatter Blast</span>
+                            <img className='ammo-mod'
+                                src='/ammo-mods/shatter-blast.webp'
+                                alt='Ammo mod shatter blast'
+                                decoding='async'
+                                loading='lazy'/>
+                        </div>
+                    </li>
+                    <li>Grapple Upward</li>
+                    <li>Use Shatter Blast Near Shields</li>
+                    <li>Do for Each Shield Until Hammer and Shadow Rift Ammo Mod</li>
+                    <li>Travel to Dravakar Main Chamber</li>
+                    <li>Place Hammer In Cauldron</li>
+                </ol>
+            </div>
+            {/* Giving Life to a Vine */}
+            <div>
+                <div className='title'>
+                    <span></span>
+                    <span>Giving Life to a Vine</span>
+                    <span></span>
+                </div>
+                <div className='sub-title'>
+                    <div>
+                        <span>Steps</span>
+                    </div>
+                    <div></div>
+                </div>
+                <ol>
+                    <li>Travel to Nexus Forge</li>
+                    <li>Grapple Orb In Middle Pit</li>
+                    <li>Crank Wheel</li>
+                    <li>Grab Purple Fire</li>
+                    <li>Travel to Nyxara Sanctuary</li>
+                    <li>Shoot Purple Fire at Eye</li>
+                    <li>Place Fracture</li>
+                    <li>Use Grapple on Spots to Bounce Shot at Door</li>
+                    <li>Enter Door</li>
+                    <li>Stand Near Vine</li>
+                    <li>When Vine Has Life, Interact with Vine</li>
+                    <li>Collect Parts</li>
+                    <li>Group and Kill Zombies with Shadow Rift to Get Scroll</li>
+                    <li>If No Scroll, Push a Round and Interact with Vine</li>
+                    <li>Travel to Nyxara Main Chamber</li>
+                    <li>Place Scroll In Cauldron</li>
+                    <li>Travel to Dravakar Sanctuary</li>
+                    <li>Forge and Grab Wonder Weapon</li>
+                </ol>
+            </div>
+            {/* Jelly Blox */}
+            <div>
+                <div className='title'>
+                    <span></span>
+                    <span>Jelly Blox</span>
+                    <span></span>
+                </div>
+                <div className='sub-title'>
+                    <div>
+                        <span>Steps</span>
+                    </div>
+                    <div></div>
+                </div>
+                <ol>
+                    <li>Travel to Veytharion Main Chamber</li>
+                    <li>Grab Blocks and Bring to Wall [4]</li>
+                    <li>Insert Starting Blocks</li>
+                    <li>Move Each Block</li>
+                    <li>Interact with Portal to Force Rain</li>
+                    <li>Push a Round</li>
+                    <li>Find Woven with Grapple</li>
+                    <li>Travel to Veytharion Main Chamber</li>
+                    <li>Push Rounds Until Exfil</li>
+                    <li>Shoot Yellow House Symbols and Exfil</li>
+                    <li>Kill Oryndel</li>
+                    <li>Enter Exfil</li>
+                    <li>PAP Wonder Weapon with Free PAP Crystal</li>
+                    <li>Charge Attack Cabinet and Grab Eye</li>
+                    <li>Kill Until Max Ammo Drops</li>
+                    <li>Pick Up Phone</li>
+                    <li>Enter Portal</li>
+                    <li>Empower and Grab Grapple</li>
+                    <li>Grapple Panels [9]</li>
+                    <li>Use Explosive - Molotov - Charge Attack on Webs [6]</li>
+                    <li>Grapple Orb In Middle Pit</li>
+                    <li>Do These Steps Quick</li>
+                    <li className='connect-list-item double-number first-connect'>Crank Wheel</li>
+                    <li className='connect-list-item double-number last-connect'>Turn Lever</li>
+                    <li>If Done Correctly, Monoliths Will Turn</li>
+                </ol>
+            </div>
+            {/* The Cleanse */}
+            <div>
+                <div className='title'>
+                    <span></span>
+                    <span>The Cleanse</span>
+                    <span></span>
+                </div>
+                <div className='sub-title'>
+                    <div>
+                        <span>Steps</span>
+                    </div>
+                    <div></div>
+                </div>
+                <ol>
+                    <li>Turn Monolith to Lineup with a Boss [4]</li>
+                    <li className='connect-list-item double-number first-connect'>Grab Purple Fire</li>
+                    <li className='connect-list-item double-number'>Bring Orb to Middle If Purple Fire Isn't Available</li>
+                    <li className='connect-list-item double-number'>Travel to Corresponding Main Chamber</li>
+                    <li className='connect-list-item double-number'>Shoot Purple Fire at Cauldron with Item Inside</li>
+                    <li className='connect-list-item double-number'>Mark Zombie by Luring Near Cauldron</li>
+                    <li className='connect-list-item double-number'>Bring Marked Zombie to Corresponding Trap</li>
+                    <li className='connect-list-item double-number'>Interact with Plate</li>
+                    <li className='connect-list-item double-number'>Stand on Plate and Do Action Based on Boss</li>
+                    <li className='connect-list-item double-number'>Dravakar: Repair Armor</li>
+                    <li className='connect-list-item double-number'>Caltheris: ADS</li>
+                    <li className='connect-list-item double-number'>Nyxara: Prone</li>
+                    <li className='connect-list-item double-number'>Veytharion: Jump</li>
+                    <li className='connect-list-item double-number'>When Plate Opens, Charge Attack with Wonder Weapon</li>
+                    <li className='connect-list-item double-number'>Position Disc</li>
+                    <li className='connect-list-item double-number'>Get Kills Near Disc</li>
+                    <li className='connect-list-item double-number'>When Wall Breaks at Laser, Shoot Statue</li>
+                    <li className='connect-list-item double-number'>Kill Shadow Soul [4]</li>
+                    <li className='connect-list-item double-number'>Shoot Statue Until White</li>
+                    <li className='connect-list-item double-number last-connect'>Grapple and Charge Attack with Wonder Weapon Orb Under Head</li>
+                    <li>DO ALL BOSSES BEFORE CONTINUING</li>
+                    <li>Travel to Nexus Forge</li>
+                    <li>While Raining, Grab and Shoot Purple Fire at Boss Head [4]</li>
+                    <li>Travel to Nexus Core</li>
+                    <li>Stand on Plate to Start Boss Fight</li>
+                </ol>
+            </div>
         </section>
     );
 };
