@@ -444,6 +444,11 @@ const superEasterEgg = () => {
                     <span>Totenreich</span>
                     <span></span>
                 </div>
+                <img className='big-image'
+                    src='/totenreich/spawn.webp'
+                    alt='Super easter egg totenreich spawn'
+                    decoding='async'
+                    loading='lazy'/>
                 <div className='sub-title'>
                     <span>Tips & Tricks</span>
                     <div></div>
@@ -462,20 +467,36 @@ const superEasterEgg = () => {
                 </ul>
                 <div className='sub-title'>
                     <span>Steps</span>
+                    <div className='note'>
+                        <span>[</span>
+                        <div className='subnote'>
+                            <span>PAP</span>
+                            <span className='normal'>=</span>
+                            <span>Pack-a-Punch</span>
+                        </div>
+                        <span>]</span>
+                    </div>
                     <div></div>
                 </div>
                 <ol>
-                    <li>Get access to the Lighthouse [Wonder Weapon]</li>
-                    <li>On the second floor, go to the corner and look in the broken building</li>
-                    <li>
-                        Grab and Upgrade
-                        <span className='high-value-weapon'> The Silent Heir</span>
-                    </li>
+                    <li>Acquire <span className='high-value-weapon'>Wonder Weapon</span></li>
+                    <li>Travel to Lighthouse</li>
+                    <img className='big-image'
+                        src='/totenreich/super-easter-egg/heir.webp'
+                        alt='Heir'
+                        decoding='async'
+                        loading='lazy'/>
+                    <li>Grab and PAP <span className='high-value-weapon'> The Silent Heir</span></li>
                     <li>Grab Fishing Rod</li>
                     <li>Travel to Eidskallen Square</li>
+                    <img className='big-image'
+                        src='/totenreich/uranium-collection/fish-square-2.webp'
+                        alt='Fish square 2'
+                        decoding='async'
+                        loading='lazy'/>
                     <li>
                         <div className='image-list'>
-                            <div>Fish on Fence and Activate <span className='wildfire'>Wildfire</span></div>
+                            <div>Fish and Activate <span className='wildfire'>Wildfire</span></div>
                             <img className='field-upgrade'
                                 src='/field-upgrades/wild-fire.webp'
                                 alt='Field upgrade wild fire'
@@ -491,7 +512,13 @@ const superEasterEgg = () => {
                         <span className='high-value-weapon'> The Silent Heir</span>
                     </li>
                     <li>Grab Crown</li>
-                    <li>Put in Toy Box</li>
+                    <li>Travel to Eidskallen Square</li>
+                    <img className='big-image'
+                        src='/totenreich/super-easter-egg/toy-box.webp'
+                        alt='Toy box'
+                        decoding='async'
+                        loading='lazy'/>
+                    <li>Put In Toy Box</li>
                     <li>Grab Guardian Toy</li>
                     <li>Exfil</li>
                 </ol>

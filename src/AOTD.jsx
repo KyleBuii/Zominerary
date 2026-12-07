@@ -504,7 +504,7 @@ const AOTD = ({ isSolo, isKnower, showSolver }) => {
                             <ul>
                                 <li>
                                     <div className='image-list'>
-                                        <span>Melee Macchiato Breaks it</span>
+                                        <span>Melee Macchiato Breaks It</span>
                                         <img className='perk'
                                             src='/perks/melee-macchiato.webp'
                                             alt='Perk melee macchiato'
@@ -517,7 +517,7 @@ const AOTD = ({ isSolo, isKnower, showSolver }) => {
                             <ul>
                                 <li>
                                     <div className='image-list'>
-                                        <div><span className='toxic-growth'>Toxic Growth</span> Speeds up the Process</div>
+                                        <div><span className='toxic-growth'>Toxic Growth</span> Speeds Up Process</div>
                                         <img className='field-upgrade'
                                             src='/field-upgrades/toxic-growth.webp'
                                             alt='Field upgrade toxic growth'

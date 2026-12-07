@@ -161,6 +161,15 @@ const Rex = () => {
                 <div className='sub-title'>
                     <div>
                         <span>Steps</span>
+                        <div className='note'>
+                            <span>[</span>
+                            <div className='subnote'>
+                                <span>PAP</span>
+                                <span className='normal'>=</span>
+                                <span>Pack-a-Punch</span>
+                            </div>
+                            <span>]</span>
+                        </div>
                     </div>
                     <div></div>
                 </div>

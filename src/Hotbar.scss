@@ -513,6 +513,39 @@ button {
     }
 }
 
+.connect-unlist-item {
+    position: relative;
+    
+    &::before {
+        content: '';
+        position: absolute;
+        left: -1.20rem;
+        width: 4px;
+        height: 100%;
+        background-color: rgb(170, 166, 148);
+    }
+
+    &.both-connect {
+        &::before {
+            border-radius: 5px;
+        }
+    }
+
+    &.first-connect {
+        &::before {
+            margin-top: 9px;
+            border-radius: 5px 5px 0 0;
+        }
+    }
+    
+    &.last-connect {
+        &::before {
+            height: 85%;
+            border-radius: 0 0 5px 5px;
+        }
+    }
+}
+
 .collapsible {
     cursor: pointer;
     position: relative;
