@@ -11,6 +11,11 @@ const Rex = () => {
                     <span>Starting Room</span>
                     <span></span>
                 </div>
+                <img className='big-image'
+                    src='/rex-infernus/starting-room/starting-room.webp'
+                    alt='Starting room'
+                    decoding='async'
+                    loading='lazy'/>
                 <div className='sub-title'>
                     <div>
                         <span>Steps</span>
@@ -20,6 +25,11 @@ const Rex = () => {
                 <ol>
                     <li>Push Rounds [3]</li>
                     <li>Pickup Phone</li>
+                    <img className='big-image'
+                        src='/rex-infernus/starting-room/phone.webp'
+                        alt='Phone'
+                        decoding='async'
+                        loading='lazy'/>
                     <li>Enter Portal</li>
                 </ol>
             </div>
@@ -30,6 +40,11 @@ const Rex = () => {
                     <span>Skull Chasing</span>
                     <span></span>
                 </div>
+                <img className='big-image'
+                    src='/rex-infernus/skull-chasing/seed.webp'
+                    alt='Seed'
+                    decoding='async'
+                    loading='lazy'/>
                 <div className='sub-title'>
                     <div>
                         <span>Steps</span>
@@ -43,12 +58,37 @@ const Rex = () => {
                     <li className='connect-list-item'>Grab Flame from Cauldron</li>
                     <li className='connect-list-item'>Travel to Nexus Forge</li>
                     <li className='connect-list-item'>Shoot Flame in Cauldron</li>
-                    <li className='connect-list-item last-connect'>Turn Wheel</li>
+                    <div className='connect-list-item'>
+                        <img className='big-image'
+                            src='/rex-infernus/skull-chasing/cauldron.webp'
+                            alt='Cauldron'
+                            decoding='async'
+                            loading='lazy'/>
+                    </div>
+                    <li className='connect-list-item'>Turn Wheel</li>
+                    <div className='connect-list-item last-connect-image'>
+                        <img className='big-image'
+                            src='/rex-infernus/skull-chasing/wheel.webp'
+                            alt='Wheel'
+                            decoding='async'
+                            loading='lazy'/>
+                    </div>
                     <li>Shoot Ball Until It Falls</li>
+                    <img className='big-image'
+                        src='/rex-infernus/skull-chasing/ball.webp'
+                        alt='Ball'
+                        decoding='async'
+                        loading='lazy'/>
                     <li>Push a Round</li>
                     <li>Look at Yellow House and Take Note of Symbol Position</li>
                     <li>Push a Round for New Symbol</li>
                     <li>Click Symbols In Order [4]</li>
+                    <img className='big-image'
+                        src='/rex-infernus/skull-chasing/yellow-house.webp'
+                        alt='Yellow house'
+                        decoding='async'
+                        loading='lazy'/>
+                    <li>Travel to Caltheris Main Chamber</li>
                 </ol>
             </div>
             {/* Grab the Orb */}
@@ -65,7 +105,6 @@ const Rex = () => {
                     <div></div>
                 </div>
                 <ol>
-                    <li>Travel to Caltheris Main Chamber</li>
                     <li>Stand on Plate and Shoot Red Targets [4]</li>
                     <li>Plate 1 → Front</li>
                     <li>Plate 2 → Front and Both Sides</li>

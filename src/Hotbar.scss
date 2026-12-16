@@ -511,6 +511,13 @@ button {
             border-radius: 0 0 5px 5px;
         }
     }
+
+    &.last-connect-image {
+        &::before {
+            height: 96%;
+            border-radius: 0 0 5px 5px;
+        }
+    }
 }
 
 .connect-unlist-item {
