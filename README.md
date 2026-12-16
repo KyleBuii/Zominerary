@@ -15,6 +15,7 @@ This is for people who prefer a written guide and likes the ideas presented abov
         <li>Ashes of the Damned</li>
         <li>Astra Malorum</li>
         <li>Paradox Junction</li>
+        <li>Totenreich</li>
         <li>Kowakujo</li>
     </ul>
 </details>
