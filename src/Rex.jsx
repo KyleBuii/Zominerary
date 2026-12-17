@@ -98,6 +98,11 @@ const Rex = () => {
                     <span>Grab the Orb</span>
                     <span></span>
                 </div>
+                <img className='big-image'
+                    src='/rex-infernus/grab-the-orb/plates.webp'
+                    alt='Plates'
+                    decoding='async'
+                    loading='lazy'/>
                 <div className='sub-title'>
                     <div>
                         <span>Steps</span>
@@ -115,7 +120,13 @@ const Rex = () => {
                     <li>Keep Interacting with Orbs Until Thread Drops</li>
                     <li>Use Grapple to Pull In Orbs</li>
                     <li>Once Thread Drops, Travel to Caltheris Main Chamber</li>
+                    <img className='big-image'
+                        src='/rex-infernus/grab-the-orb/caltheris-cauldron.webp'
+                        alt='Caltheris cauldron'
+                        decoding='async'
+                        loading='lazy'/>
                     <li>Place Thread In Cauldron</li>
+                    <li>Travel to Dravakar Main Chamber</li>
                 </ol>
             </div>
             {/* Hammer Time */}
@@ -125,6 +136,11 @@ const Rex = () => {
                     <span>Hammer Time</span>
                     <span></span>
                 </div>
+                <img className='big-image'
+                    src='/rex-infernus/hammer-time/explosive-wall.webp'
+                    alt='Explosive wall'
+                    decoding='async'
+                    loading='lazy'/>
                 <div className='sub-title'>
                     <div>
                         <span>Steps</span>
@@ -132,13 +148,22 @@ const Rex = () => {
                     <div></div>
                 </div>
                 <ol>
-                    <li>Travel to Dravakar Main Chamber</li>
                     <li>Explode Wall and Grab Fracture</li>
                     <li>Travel to Dravakar Sanctuary</li>
+                    <img className='big-image'
+                        src='/rex-infernus/hammer-time/blue-wall.webp'
+                        alt='Blue wall'
+                        decoding='async'
+                        loading='lazy'/>
                     <li>Interact with Wall</li>
                     <li>What are Last Words?</li>
                     <li>Hit Switches that Amount of Times</li>
                     <li>Interact with Middle Switch</li>
+                    <img className='big-image'
+                        src='/rex-infernus/hammer-time/switch-middle.webp'
+                        alt='Switch middle'
+                        decoding='async'
+                        loading='lazy'/>
                     <li>
                         <div className='image-list'>
                             <span>Buy Shatter Blast</span>
@@ -153,7 +178,13 @@ const Rex = () => {
                     <li>Use Shatter Blast Near Shields</li>
                     <li>Do for Each Shield Until Hammer and Shadow Rift Ammo Mod</li>
                     <li>Travel to Dravakar Main Chamber</li>
+                    <img className='big-image'
+                        src='/rex-infernus/hammer-time/dravakar-cauldron.webp'
+                        alt='Dravakar cauldron'
+                        decoding='async'
+                        loading='lazy'/>
                     <li>Place Hammer In Cauldron</li>
+                    <li>Travel to Nexus Forge</li>
                 </ol>
             </div>
             {/* Giving Life to a Vine */}
@@ -163,6 +194,11 @@ const Rex = () => {
                     <span>Giving Life to a Vine</span>
                     <span></span>
                 </div>
+                <img className='big-image'
+                    src='/rex-infernus/giving-life-to-a-vine/middle.webp'
+                    alt='Middle'
+                    decoding='async'
+                    loading='lazy'/>
                 <div className='sub-title'>
                     <div>
                         <span>Steps</span>
@@ -170,15 +206,56 @@ const Rex = () => {
                     <div></div>
                 </div>
                 <ol>
-                    <li>Travel to Nexus Forge</li>
                     <li>Grapple Orb In Middle Pit</li>
                     <li>Crank Wheel</li>
                     <li>Grab Purple Fire</li>
-                    <li>Travel to Nyxara Sanctuary</li>
-                    <li>Shoot Purple Fire at Eye</li>
+                    <li>Travel to Nyxara Main Chamber</li>
+                    <img className='big-image'
+                        src='/rex-infernus/giving-life-to-a-vine/nyxara-fracture.webp'
+                        alt='Nyxara fracture'
+                        decoding='async'
+                        loading='lazy'/>
                     <li>Place Fracture</li>
+                    <li>Travel to Nyxara Sanctuary</li>
+                    <img className='big-image'
+                        src='/rex-infernus/giving-life-to-a-vine/nyxara-eye.webp'
+                        alt='Nyxara eye'
+                        decoding='async'
+                        loading='lazy'/>
+                    <li>Shoot Purple Fire at Eye</li>
                     <li>Use Grapple on Spots to Bounce Shot at Door</li>
+                    <div className='codes wrap'>
+                        <div className='side-activity horizontal'>
+                            <img className='smaller-image'
+                                src='/rex-infernus/giving-life-to-a-vine/nyxara-spots-1.webp'
+                                alt='Nyxara spots 1'
+                                decoding='async'
+                                loading='lazy'/>
+                            <button className='symbol fill'>Nyxara Sanctuary</button>
+                        </div>
+                        <div className='side-activity horizontal'>
+                            <img className='smaller-image'
+                                src='/rex-infernus/giving-life-to-a-vine/nyxara-spots-2.webp'
+                                alt='Nyxara spots 2'
+                                decoding='async'
+                                loading='lazy'/>
+                            <button className='symbol fill'>Nyxara Sanctuary</button>
+                        </div>
+                        <div className='side-activity horizontal'>
+                            <img className='smaller-image'
+                                src='/rex-infernus/giving-life-to-a-vine/nyxara-spots-3.webp'
+                                alt='Nyxara spots 3'
+                                decoding='async'
+                                loading='lazy'/>
+                            <button className='symbol fill'>Nyxara Main Chamber</button>
+                        </div>
+                    </div>
                     <li>Enter Door</li>
+                    <img className='big-image'
+                        src='/rex-infernus/giving-life-to-a-vine/nyxara-door.webp'
+                        alt='Nyxara door'
+                        decoding='async'
+                        loading='lazy'/>
                     <li>Stand Near Vine</li>
                     <li>When Vine Has Life, Interact with Vine</li>
                     <li>Collect Parts</li>
