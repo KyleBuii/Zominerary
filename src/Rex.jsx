@@ -259,12 +259,35 @@ const Rex = () => {
                     <li>Stand Near Vine</li>
                     <li>When Vine Has Life, Interact with Vine</li>
                     <li>Collect Parts</li>
+                    <div className='codes wrap'>
+                        <img className='smaller-image'
+                            src='/rex-infernus/giving-life-to-a-vine/part-1.webp'
+                            alt='Part 1'
+                            decoding='async'
+                            loading='lazy'/>
+                        <img className='smaller-image'
+                            src='/rex-infernus/giving-life-to-a-vine/part-2.webp'
+                            alt='Part 2'
+                            decoding='async'
+                            loading='lazy'/>
+                        <img className='smaller-image'
+                            src='/rex-infernus/giving-life-to-a-vine/part-3.webp'
+                            alt='Part 3'
+                            decoding='async'
+                            loading='lazy'/>
+                    </div>
                     <li>Group and Kill Zombies with Shadow Rift to Get Scroll</li>
                     <li>If No Scroll, Push a Round and Interact with Vine</li>
                     <li>Travel to Nyxara Main Chamber</li>
+                    <img className='big-image'
+                        src='/rex-infernus/giving-life-to-a-vine/nyxara-cauldron.webp'
+                        alt='Nyxara cauldron'
+                        decoding='async'
+                        loading='lazy'/>
                     <li>Place Scroll In Cauldron</li>
                     <li>Travel to Dravakar Sanctuary</li>
                     <li>Forge and Grab Wonder Weapon</li>
+                    <li>Travel to Veytharion Main Chamber</li>
                 </ol>
             </div>
             {/* Jelly Blox */}
@@ -274,6 +297,11 @@ const Rex = () => {
                     <span>Jelly Blox</span>
                     <span></span>
                 </div>
+                <img className='big-image'
+                    src='/rex-infernus/jelly-blox/veytharion-main.webp'
+                    alt='Veytharion main'
+                    decoding='async'
+                    loading='lazy'/>
                 <div className='sub-title'>
                     <div>
                         <span>Steps</span>
@@ -290,31 +318,101 @@ const Rex = () => {
                     <div></div>
                 </div>
                 <ol>
-                    <li>Travel to Veytharion Main Chamber</li>
                     <li>Grab Blocks and Bring to Wall [4]</li>
+                    <div className='codes wrap'>
+                        <img className='big-image'
+                            style={{ margin: 0, width: '100%' }}
+                            src='/rex-infernus/jelly-blox/blocks-1.webp'
+                            alt='Blocks 1'
+                            decoding='async'
+                            loading='lazy'/>
+                        <img className='medium-image'
+                            src='/rex-infernus/jelly-blox/blocks-2.webp'
+                            alt='Blocks 2'
+                            decoding='async'
+                            loading='lazy'/>
+                        <img className='medium-image'
+                            src='/rex-infernus/jelly-blox/blocks-3.webp'
+                            alt='Blocks 3'
+                            decoding='async'
+                            loading='lazy'/>
+                    </div>
                     <li>Insert Starting Blocks</li>
                     <li>Move Each Block</li>
                     <li>Interact with Portal to Force Rain</li>
                     <li>Push a Round</li>
                     <li>Find Woven with Grapple</li>
+                    <div className='codes wrap'>
+                        <div className='side-activity horizontal'>
+                            <img className='smaller-image'
+                                src='/rex-infernus/jelly-blox/woven-1.webp'
+                                alt='Woven 1'
+                                decoding='async'
+                                loading='lazy'/>
+                            <button className='symbol fill'>Spira Insula</button>
+                        </div>
+                        <div className='side-activity horizontal'>
+                            <img className='smaller-image'
+                                src='/rex-infernus/jelly-blox/woven-3.webp'
+                                alt='Woven 3'
+                                decoding='async'
+                                loading='lazy'/>
+                            <button className='symbol fill'>Aranea Insula</button>
+                        </div>
+                        <div className='side-activity horizontal'>
+                            <img className='smaller-image'
+                                src='/rex-infernus/jelly-blox/woven-2.webp'
+                                alt='Woven 2'
+                                decoding='async'
+                                loading='lazy'/>
+                            <button className='symbol fill'>Ruinas Insula</button>
+                        </div>
+                    </div>
                     <li>Travel to Veytharion Main Chamber</li>
                     <li>Push Rounds Until Exfil</li>
                     <li>Shoot Yellow House Symbols and Exfil</li>
+                    <img className='big-image'
+                        src='/rex-infernus/skull-chasing/yellow-house.webp'
+                        alt='Yellow house'
+                        decoding='async'
+                        loading='lazy'/>
                     <li>Kill Oryndel</li>
                     <li>Enter Exfil</li>
                     <li>PAP Wonder Weapon with Free PAP Crystal</li>
                     <li>Charge Attack Cabinet and Grab Eye</li>
+                    <img className='big-image'
+                        src='/rex-infernus/jelly-blox/eye.webp'
+                        alt='Eye'
+                        decoding='async'
+                        loading='lazy'/>
                     <li>Kill Until Max Ammo Drops</li>
                     <li>Pick Up Phone</li>
                     <li>Enter Portal</li>
                     <li>Empower and Grab Grapple</li>
-                    <li>Grapple Panels [9]</li>
+                    <li>Grapple Panels [15]</li>
+                    <img className='big-image'
+                        src='/rex-infernus/jelly-blox/panel-top.webp'
+                        alt='Panel top'
+                        decoding='async'
+                        loading='lazy'/>
+                    <img className='big-image'
+                        src='/rex-infernus/jelly-blox/panel-bottom.webp'
+                        alt='Panel bottom'
+                        decoding='async'
+                        loading='lazy'/>
                     <li>Use Explosive - Molotov - Charge Attack on Webs [6]</li>
                     <li>Grapple Orb In Middle Pit</li>
                     <li>Do These Steps Quick</li>
                     <li className='connect-list-item double-number first-connect'>Crank Wheel</li>
-                    <li className='connect-list-item double-number last-connect'>Turn Lever</li>
-                    <li>If Done Correctly, Monoliths Will Turn</li>
+                    <li className='connect-list-item double-number'>Turn Lever</li>
+                    <div className='connect-list-item last-connect-image'>
+                        <img className='big-image'
+                            src='/rex-infernus/jelly-blox/lever.webp'
+                            alt='Lever'
+                            decoding='async'
+                            loading='lazy'/>
+                    </div>
+                    <li>If Done Correctly, Monolith Will Turn</li>
                 </ol>
             </div>
             {/* The Cleanse */}
@@ -324,6 +422,11 @@ const Rex = () => {
                     <span>The Cleanse</span>
                     <span></span>
                 </div>
+                <img className='big-image'
+                    src='/rex-infernus/giving-life-to-a-vine/middle.webp'
+                    alt='Middle'
+                    decoding='async'
+                    loading='lazy'/>
                 <div className='sub-title'>
                     <div>
                         <span>Steps</span>
@@ -335,10 +438,121 @@ const Rex = () => {
                     <li className='connect-list-item double-number first-connect'>Grab Purple Fire</li>
                     <li className='connect-list-item double-number'>Bring Orb to Middle If Purple Fire Isn't Available</li>
                     <li className='connect-list-item double-number'>Travel to Corresponding Main Chamber</li>
+                    <div className='connect-list-item'>
+                        <div className='codes wrap'
+                            style={{ margin: '0 1rem', padding: '1rem 0' }}>
+                            <div className='side-activity horizontal'>
+                                <img className='smaller-image'
+                                    src='/rex-infernus/the-cleanse/caltheris.webp'
+                                    alt='Caltheris'
+                                    decoding='async'
+                                    loading='lazy'/>
+                                <button className='symbol fill'>Caltheris</button>
+                            </div>
+                            <div className='side-activity horizontal'>
+                                <img className='smaller-image'
+                                    src='/rex-infernus/the-cleanse/dravakar.webp'
+                                    alt='Dravakar'
+                                    decoding='async'
+                                    loading='lazy'/>
+                                <button className='symbol fill'>Dravakar</button>
+                            </div>
+                            <div className='side-activity horizontal'>
+                                <img className='smaller-image'
+                                    src='/rex-infernus/the-cleanse/nyxara.webp'
+                                    alt='Nyxara'
+                                    decoding='async'
+                                    loading='lazy'/>
+                                <button className='symbol fill'>Nyxara</button>
+                            </div>
+                            <div className='side-activity horizontal'>
+                                <img className='smaller-image'
+                                    src='/rex-infernus/the-cleanse/veytharion.webp'
+                                    alt='Veytharion'
+                                    decoding='async'
+                                    loading='lazy'/>
+                                <button className='symbol fill'>Veytharion</button>
+                            </div>
+                        </div>
+                    </div>
                     <li className='connect-list-item double-number'>Shoot Purple Fire at Cauldron with Item Inside</li>
+                    <div className='connect-list-item'>
+                        <div className='codes wrap'
+                            style={{ margin: '0 1rem', padding: '1rem 0' }}>
+                            <div className='side-activity horizontal'>
+                                <img className='smaller-image'
+                                    src='/rex-infernus/the-cleanse/caltheris-cauldron.webp'
+                                    alt='Caltheris cauldron'
+                                    decoding='async'
+                                    loading='lazy'/>
+                                <button className='symbol fill'>Caltheris</button>
+                            </div>
+                            <div className='side-activity horizontal'>
+                                <img className='smaller-image'
+                                    src='/rex-infernus/the-cleanse/dravakar-cauldron.webp'
+                                    alt='Dravakar cauldron'
+                                    decoding='async'
+                                    loading='lazy'/>
+                                <button className='symbol fill'>Dravakar</button>
+                            </div>
+                            <div className='side-activity horizontal'>
+                                <img className='smaller-image'
+                                    src='/rex-infernus/the-cleanse/nyxara-cauldron.webp'
+                                    alt='Nyxara cauldron'
+                                    decoding='async'
+                                    loading='lazy'/>
+                                <button className='symbol fill'>Nyxara</button>
+                            </div>
+                            <div className='side-activity horizontal'>
+                                <img className='smaller-image'
+                                    src='/rex-infernus/the-cleanse/veytharion-cauldron.webp'
+                                    alt='Veytharion cauldron'
+                                    decoding='async'
+                                    loading='lazy'/>
+                                <button className='symbol fill'>Veytharion</button>
+                            </div>
+                        </div>
+                    </div>
                     <li className='connect-list-item double-number'>Mark Zombie by Luring Near Cauldron</li>
                     <li className='connect-list-item double-number'>Bring Marked Zombie to Corresponding Trap</li>
                     <li className='connect-list-item double-number'>Interact with Plate</li>
+                    <div className='connect-list-item'>
+                        <div className='codes wrap'
+                            style={{ margin: '0 1rem', padding: '1rem 0' }}>
+                            <div className='side-activity horizontal'>
+                                <img className='smaller-image'
+                                    src='/rex-infernus/the-cleanse/caltheris-plate.webp'
+                                    alt='Caltheris plate'
+                                    decoding='async'
+                                    loading='lazy'/>
+                                <button className='symbol fill'>Caltheris</button>
+                            </div>
+                            <div className='side-activity horizontal'>
+                                <img className='smaller-image'
+                                    src='/rex-infernus/the-cleanse/dravakar-plate.webp'
+                                    alt='Dravakar plate'
+                                    decoding='async'
+                                    loading='lazy'/>
+                                <button className='symbol fill'>Dravakar</button>
+                            </div>
+                            <div className='side-activity horizontal'>
+                                <img className='smaller-image'
+                                    src='/rex-infernus/the-cleanse/nyxara-plate.webp'
+                                    alt='Nyxara plate'
+                                    decoding='async'
+                                    loading='lazy'/>
+                                <button className='symbol fill'>Nyxara</button>
+                            </div>
+                            <div className='side-activity horizontal'>
+                                <img className='smaller-image'
+                                    src='/rex-infernus/the-cleanse/veytharion-plate.webp'
+                                    alt='Veytharion plate'
+                                    decoding='async'
+                                    loading='lazy'/>
+                                <button className='symbol fill'>Veytharion</button>
+                            </div>
+                        </div>
+                    </div>
                     <li className='connect-list-item double-number'>Stand on Plate and Do Action Based on Boss</li>
                     <li className='connect-list-item double-number'>Dravakar: Repair Armor</li>
                     <li className='connect-list-item double-number'>Caltheris: ADS</li>
@@ -346,6 +560,43 @@ const Rex = () => {
                     <li className='connect-list-item double-number'>Veytharion: Jump</li>
                     <li className='connect-list-item double-number'>When Plate Opens, Charge Attack with Wonder Weapon</li>
                     <li className='connect-list-item double-number'>Position Disc</li>
+                    <div className='connect-list-item'>
+                        <div className='codes wrap'
+                            style={{ margin: '0 1rem', padding: '1rem 0' }}>
+                            <div className='side-activity horizontal'>
+                                <img className='smaller-image'
+                                    src='/rex-infernus/the-cleanse/caltheris-lazer.webp'
+                                    alt='Caltheris lazer'
+                                    decoding='async'
+                                    loading='lazy'/>
+                                <button className='symbol fill'>Caltheris</button>
+                            </div>
+                            <div className='side-activity horizontal'>
+                                <img className='smaller-image'
+                                    src='/rex-infernus/the-cleanse/dravakar-lazer.webp'
+                                    alt='Dravakar lazer'
+                                    decoding='async'
+                                    loading='lazy'/>
+                                <button className='symbol fill'>Dravakar</button>
+                            </div>
+                            <div className='side-activity horizontal'>
+                                <img className='smaller-image'
+                                    src='/rex-infernus/the-cleanse/nyxara-lazer.webp'
+                                    alt='Nyxara lazer'
+                                    decoding='async'
+                                    loading='lazy'/>
+                                <button className='symbol fill'>Nyxara</button>
+                            </div>
+                            <div className='side-activity horizontal'>
+                                <img className='smaller-image'
+                                    src='/rex-infernus/the-cleanse/veytharion-lazer.webp'
+                                    alt='Veytharion lazer'
+                                    decoding='async'
+                                    loading='lazy'/>
+                                <button className='symbol fill'>Veytharion</button>
+                            </div>
+                        </div>
+                    </div>
                     <li className='connect-list-item double-number'>Get Kills Near Disc</li>
                     <li className='connect-list-item double-number'>When Wall Breaks at Laser, Shoot Statue</li>
                     <li className='connect-list-item double-number'>Kill Shadow Soul [4]</li>
@@ -354,6 +605,41 @@ const Rex = () => {
                     <li>DO ALL BOSSES BEFORE CONTINUING</li>
                     <li>Travel to Nexus Forge</li>
                     <li>While Raining, Grab and Shoot Purple Fire at Boss Head [4]</li>
+                    <div className='codes wrap'
+                        style={{ margin: '0 1rem', padding: '1rem 0' }}>
+                        <div className='side-activity horizontal'>
+                            <img className='smaller-image'
+                                src='/rex-infernus/the-cleanse/caltheris-spot.webp'
+                                alt='Caltheris spot'
+                                decoding='async'
+                                loading='lazy'/>
+                            <button className='symbol fill'>Caltheris</button>
+                        </div>
+                        <div className='side-activity horizontal'>
+                            <img className='smaller-image'
+                                src='/rex-infernus/the-cleanse/dravakar-spot.webp'
+                                alt='Dravakar spot'
+                                decoding='async'
+                                loading='lazy'/>
+                            <button className='symbol fill'>Dravakar</button>
+                        </div>
+                        <div className='side-activity horizontal'>
+                            <img className='smaller-image'
+                                src='/rex-infernus/the-cleanse/nyxara-spot.webp'
+                                alt='Nyxara spot'
+                                decoding='async'
+                                loading='lazy'/>
+                            <button className='symbol fill'>Nyxara</button>
+                        </div>
+                        <div className='side-activity horizontal'>
+                            <img className='smaller-image'
+                                src='/rex-infernus/the-cleanse/veytharion-spot.webp'
+                                alt='Veytharion spot'
+                                decoding='async'
+                                loading='lazy'/>
+                            <button className='symbol fill'>Veytharion</button>
+                        </div>
+                    </div>
                     <li>Travel to Nexus Core</li>
                     <li>Stand on Plate to Start Boss Fight</li>
                 </ol>
