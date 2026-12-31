@@ -56,6 +56,43 @@ const Rex = () => {
                     <li>Follow and Kill Skull [2]</li>
                     <li className='connect-list-item first-connect'>Shoot Skull Until It Blows Up</li>
                     <li className='connect-list-item'>Grab Flame from Cauldron</li>
+                    <div className='connect-list-item'>
+                        <div className='codes wrap'
+                            style={{ margin: '0 1rem', padding: '1rem 0' }}>
+                            <div className='side-activity horizontal'>
+                                <img className='smaller-image'
+                                    src='/rex-infernus/the-cleanse/caltheris-cauldron.webp'
+                                    alt='Caltheris cauldron'
+                                    decoding='async'
+                                    loading='lazy'/>
+                                <button className='symbol fill'>Caltheris</button>
+                            </div>
+                            <div className='side-activity horizontal'>
+                                <img className='smaller-image'
+                                    src='/rex-infernus/the-cleanse/dravakar-cauldron.webp'
+                                    alt='Dravakar cauldron'
+                                    decoding='async'
+                                    loading='lazy'/>
+                                <button className='symbol fill'>Dravakar</button>
+                            </div>
+                            <div className='side-activity horizontal'>
+                                <img className='smaller-image'
+                                    src='/rex-infernus/the-cleanse/nyxara-cauldron.webp'
+                                    alt='Nyxara cauldron'
+                                    decoding='async'
+                                    loading='lazy'/>
+                                <button className='symbol fill'>Nyxara</button>
+                            </div>
+                            <div className='side-activity horizontal'>
+                                <img className='smaller-image'
+                                    src='/rex-infernus/the-cleanse/veytharion-cauldron.webp'
+                                    alt='Veytharion cauldron'
+                                    decoding='async'
+                                    loading='lazy'/>
+                                <button className='symbol fill'>Veytharion</button>
+                            </div>
+                        </div>
+                    </div>
                     <li className='connect-list-item'>Travel to Nexus Forge</li>
                     <li className='connect-list-item'>Shoot Flame in Cauldron</li>
                     <div className='connect-list-item'>
@@ -88,6 +125,22 @@ const Rex = () => {
                         alt='Yellow house'
                         decoding='async'
                         loading='lazy'/>
+                    {(mannequin === -1)
+                        ? <div className='map-container'>
+                            <img className='map'
+                                src='/paradox/map-mannequin.webp'
+                                alt='Map mannequin'
+                                decoding='async'
+                                loading='lazy'/>
+                            <div className='map-buttons'>
+                                {[...Array(12).keys()].map((number) => {
+                                    return <button className={`map-button-${number}`}
+                                        onClick={() => setMannequin(number)}
+                                        key={`map-button-${number}`}></button>
+                                })}
+                            </div>
+                        </div>
+                        : <></>}
                     <li>Travel to Caltheris Main Chamber</li>
                 </ol>
             </div>
