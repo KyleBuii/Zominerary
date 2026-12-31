@@ -125,22 +125,6 @@ const Rex = () => {
                         alt='Yellow house'
                         decoding='async'
                         loading='lazy'/>
-                    {(mannequin === -1)
-                        ? <div className='map-container'>
-                            <img className='map'
-                                src='/paradox/map-mannequin.webp'
-                                alt='Map mannequin'
-                                decoding='async'
-                                loading='lazy'/>
-                            <div className='map-buttons'>
-                                {[...Array(12).keys()].map((number) => {
-                                    return <button className={`map-button-${number}`}
-                                        onClick={() => setMannequin(number)}
-                                        key={`map-button-${number}`}></button>
-                                })}
-                            </div>
-                        </div>
-                        : <></>}
                     <li>Travel to Caltheris Main Chamber</li>
                 </ol>
             </div>
